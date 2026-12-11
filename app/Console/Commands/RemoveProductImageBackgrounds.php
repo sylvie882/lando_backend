@@ -18,8 +18,8 @@ class RemoveProductImageBackgrounds extends Command
 
     public function handle(BackgroundRemovalService $backgroundRemoval): int
     {
-        if (!config('services.remove_bg.key')) {
-            $this->error('REMOVE_BG_API_KEY is missing. Add your remove.bg API key to the backend environment first.');
+        if (!is_file(base_path('scripts/remove_background.py'))) {
+            $this->error('Local background-removal worker is missing: scripts/remove_background.py');
             return self::FAILURE;
         }
 
