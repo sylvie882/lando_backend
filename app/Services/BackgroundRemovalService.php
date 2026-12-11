@@ -39,7 +39,7 @@ class BackgroundRemovalService
             }
 
             $png = is_file($outputPath) ? file_get_contents($outputPath) : false;
-            if (!is_string($png) || substr($png, 0, 8) !== "\\x89PNG\\r\\n\\x1a\\n") {
+            if (!is_string($png) || substr($png, 0, 8) !== pack('C*', 137, 80, 78, 71, 13, 10, 26, 10)) {
                 throw new RuntimeException('Local background removal returned an invalid PNG image.');
             }
 
