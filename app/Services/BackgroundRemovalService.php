@@ -1,9 +1,9 @@
 <?php
 
-namespace App\\Services;
+namespace App\Services;
 
 use RuntimeException;
-use Symfony\\Component\\Process\\Process;
+use Symfony\Component\Process\Process;
 
 class BackgroundRemovalService
 {
