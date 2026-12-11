@@ -1,6 +1,19 @@
 #!/usr/bin/env python3
 """Remove an image background locally with rembg and the explicitly selected model."""
 
+import os
+
+# Shared hosting accounts often have strict process/thread limits. Set these
+# before importing NumPy, SciPy, Numba, or ONNX Runtime.
+for variable in (
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMBA_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+):
+    os.environ[variable] = "1"
+
 import sys
 from pathlib import Path
 
