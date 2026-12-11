@@ -14,8 +14,10 @@ return [
     |
     */
 
-    'remove_bg' => [
-        'key' => env('REMOVE_BG_API_KEY'),
+    'background_removal' => [
+        'python' => env('BACKGROUND_REMOVAL_PYTHON', 'python3'),
+        'model' => env('BACKGROUND_REMOVAL_MODEL', 'u2net'),
+        'timeout' => (int) env('BACKGROUND_REMOVAL_TIMEOUT', 300),
     ],
 
     'postmark' => [
