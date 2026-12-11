@@ -14,7 +14,10 @@ class BackgroundRemovalService
         }
 
         $inputPath = tempnam(sys_get_temp_dir(), 'lando-bg-in-');
-        $outputPath = tempnam(sys_get_temp_dir(), 'lando-bg-out-') . '.png';
+        if ($inputPath === false) {
+            throw new RuntimeException('Could not create a temporary input file.');
+        }
+        $outputPath = sys_get_temp_dir() . '/lando-bg-out-' . bin2hex(random_bytes(16)) . '.png';
 
         try {
             if (file_put_contents($inputPath, $imageContents) === false) {
