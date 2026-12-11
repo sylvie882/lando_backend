@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Services\BackgroundRemovalService;
 use App\Models\Category;
 use App\Models\Review;
 use App\Models\PersonalizedOffer;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Http\UploadedFile;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
 use Carbon\Carbon;
@@ -297,6 +299,20 @@ class ProductController extends Controller
     }
 
     /**
+     * Remove the source background before saving any newly uploaded product image.
+     */
+    private function storeBackgroundRemovedImage(UploadedFile $file, string $directory, string $prefix): string
+    {
+        $png = app(BackgroundRemovalService::class)->remove(
+            file_get_contents($file->getPathname()),
+            $file->getClientOriginalName()
+        );
+        $path = $directory . '/' . $prefix . '-' . Str::uuid() . '.png';
+        Storage::disk('public')->put($path, $png);
+        return $path;
+    }
+
+    /**
      * Handle gallery image updates
      */
     private function updateGallery(Request $request, Product $product, array &$data)
@@ -358,12 +374,7 @@ class ProductController extends Controller
                             throw new \Exception("Invalid file: " . $image->getErrorMessage());
                         }
                         
-                        // Optimize image
-                        $optimizedImage = $this->optimizeImage($image, 1200, 1200, 85);
-                        
-                        // Generate unique filename
-                        $filename = 'gallery-' . (count($newGallery) + $index) . '-' . time() . '-' . uniqid() . '.' . $optimizedImage->getClientOriginalExtension();
-                        $galleryPath = $optimizedImage->storeAs('products/gallery', $filename, 'public');
+                        $galleryPath = $this->storeBackgroundRemovedImage($image, 'products/gallery', 'gallery');
                         
                         $newGallery[] = $galleryPath;
                         
@@ -474,17 +485,7 @@ class ProductController extends Controller
                     'type' => $thumbnail->getMimeType()
                 ]);
                 
-                // Optimize thumbnail image
-                $optimizedThumbnail = $this->optimizeImage($thumbnail, 800, 800, 85);
-                
-                \Log::info('Thumbnail optimized', [
-                    'optimized_size' => $optimizedThumbnail->getSize(),
-                    'reduction' => round((1 - ($optimizedThumbnail->getSize() / $thumbnail->getSize())) * 100, 2) . '%'
-                ]);
-                
-                // Generate unique filename
-                $filename = 'thumbnail-' . time() . '-' . uniqid() . '.' . $optimizedThumbnail->getClientOriginalExtension();
-                $thumbnailPath = $optimizedThumbnail->storeAs('products/thumbnails', $filename, 'public');
+                $thumbnailPath = $this->storeBackgroundRemovedImage($thumbnail, 'products/thumbnails', 'thumbnail');
                 
                 $data['thumbnail'] = $thumbnailPath;
                 
@@ -522,17 +523,7 @@ class ProductController extends Controller
                         throw new \Exception("Invalid file: " . $image->getErrorMessage());
                     }
                     
-                    // Optimize gallery image
-                    $optimizedImage = $this->optimizeImage($image, 1200, 1200, 85);
-                    
-                    \Log::info("Gallery image {$index} optimized", [
-                        'optimized_size' => $optimizedImage->getSize(),
-                        'reduction' => round((1 - ($optimizedImage->getSize() / $image->getSize())) * 100, 2) . '%'
-                    ]);
-                    
-                    // Generate unique filename
-                    $filename = 'gallery-' . $index . '-' . time() . '-' . uniqid() . '.' . $optimizedImage->getClientOriginalExtension();
-                    $galleryPath = $optimizedImage->storeAs('products/gallery', $filename, 'public');
+                    $galleryPath = $this->storeBackgroundRemovedImage($image, 'products/gallery', 'gallery');
                     
                     $galleryPaths[] = $galleryPath;
                     
@@ -685,18 +676,11 @@ class ProductController extends Controller
                     'size' => $thumbnail->getSize()
                 ]);
                 
-                // Delete old thumbnail if exists
+                // Process first; keep the previous image if the provider fails.
+                $thumbnailPath = $this->storeBackgroundRemovedImage($thumbnail, 'products/thumbnails', 'thumbnail');
                 if ($product->thumbnail && Storage::disk('public')->exists($product->thumbnail)) {
                     Storage::disk('public')->delete($product->thumbnail);
                 }
-                
-                // Optimize thumbnail
-                $optimizedThumbnail = $this->optimizeImage($thumbnail, 800, 800, 85);
-                
-                // Generate unique filename
-                $filename = 'thumbnail-' . time() . '-' . uniqid() . '.' . $optimizedThumbnail->getClientOriginalExtension();
-                $thumbnailPath = $optimizedThumbnail->storeAs('products/thumbnails', $filename, 'public');
-                
                 $data['thumbnail'] = $thumbnailPath;
                 
                 \Log::info('Thumbnail updated successfully', [
@@ -1184,12 +1168,7 @@ class ProductController extends Controller
         $galleryPaths = [];
         foreach ($request->file('gallery') as $index => $image) {
             try {
-                // Optimize image
-                $optimizedImage = $this->optimizeImage($image, 1200, 1200, 85);
-                
-                // Generate unique filename
-                $filename = 'gallery-' . $index . '-' . time() . '-' . uniqid() . '.' . $optimizedImage->getClientOriginalExtension();
-                $galleryPath = $optimizedImage->storeAs('products/gallery', $filename, 'public');
+                $galleryPath = $this->storeBackgroundRemovedImage($image, 'products/gallery', 'gallery');
                 
                 $galleryPaths[] = $galleryPath;
                 
