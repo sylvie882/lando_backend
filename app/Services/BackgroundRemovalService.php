@@ -1,42 +1,56 @@
 <?php
 
-namespace App\Services;
+namespace App\\Services;
 
-use Illuminate\Support\Facades\Http;
 use RuntimeException;
+use Symfony\\Component\\Process\\Process;
 
 class BackgroundRemovalService
 {
     public function remove(string $imageContents, string $filename = 'product-image'): string
     {
-        $apiKey = config('services.remove_bg.key');
-        if (!$apiKey) {
-            throw new RuntimeException('Background removal is not configured. Set REMOVE_BG_API_KEY in the backend environment.');
-        }
         if ($imageContents === '') {
             throw new RuntimeException('The uploaded image is empty.');
         }
 
-        $response = Http::timeout(120)
-            ->retry(2, 1000)
-            ->withHeaders(['X-Api-Key' => $apiKey])
-            ->attach('image_file', $imageContents, basename($filename))
-            ->post('https://api.remove.bg/v1.0/removebg', [
-                'size' => 'auto',
-                'format' => 'png',
+        $inputPath = tempnam(sys_get_temp_dir(), 'lando-bg-in-');
+        $outputPath = tempnam(sys_get_temp_dir(), 'lando-bg-out-') . '.png';
+
+        try {
+            if (file_put_contents($inputPath, $imageContents) === false) {
+                throw new RuntimeException('Could not prepare the image for background removal.');
+            }
+
+            $process = new Process([
+                (string) config('services.background_removal.python', 'python3'),
+                base_path('scripts/remove_background.py'),
+                $inputPath,
+                $outputPath,
+                (string) config('services.background_removal.model', 'u2net'),
             ]);
+            $process->setTimeout((int) config('services.background_removal.timeout', 300));
+            $process->run();
 
-        if (!$response->successful()) {
-            $message = $response->json('errors.0.title')
-                ?? $response->json('errors.0.detail')
-                ?? 'The background removal provider rejected the image.';
-            throw new RuntimeException('Background removal failed (HTTP ' . $response->status() . '): ' . $message);
-        }
+            if (!$process->isSuccessful()) {
+                $detail = trim($process->getErrorOutput() ?: $process->getOutput());
+                throw new RuntimeException(
+                    'Local background removal failed: ' . ($detail !== '' ? $detail : 'Python worker returned an error.')
+                );
+            }
 
-        $png = $response->body();
-        if (substr($png, 0, 8) !== "\x89PNG\r\n\x1a\n") {
-            throw new RuntimeException('Background removal returned an invalid PNG image.');
+            $png = is_file($outputPath) ? file_get_contents($outputPath) : false;
+            if (!is_string($png) || substr($png, 0, 8) !== "\\x89PNG\\r\\n\\x1a\\n") {
+                throw new RuntimeException('Local background removal returned an invalid PNG image.');
+            }
+
+            return $png;
+        } finally {
+            if (is_file($inputPath)) {
+                @unlink($inputPath);
+            }
+            if (is_file($outputPath)) {
+                @unlink($outputPath);
+            }
         }
-        return $png;
     }
 }
