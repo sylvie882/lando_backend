@@ -1,0 +1,16 @@
+
+  GET|HEAD   oauth/authorize passport.authorizations.authorize › Laravel\Passport › AuthorizationController@auth…
+  POST       oauth/authorize passport.authorizations.approve › Laravel\Passport › ApproveAuthorizationController…
+  DELETE     oauth/authorize . passport.authorizations.deny › Laravel\Passport › DenyAuthorizationController@deny
+  GET|HEAD   oauth/device ......................... passport.device › Laravel\Passport › DeviceUserCodeController
+  GET|HEAD   oauth/device/authorize passport.device.authorizations.authorize › Laravel\Passport › DeviceAuthoriz…
+  POST       oauth/device/authorize passport.device.authorizations.approve › Laravel\Passport › ApproveDeviceAut…
+  DELETE     oauth/device/authorize passport.device.authorizations.deny › Laravel\Passport › DenyDeviceAuthoriza…
+  POST       oauth/device/code ................... passport.device.code › Laravel\Passport › DeviceCodeController
+  POST       oauth/token ................... passport.token › Laravel\Passport › AccessTokenController@issueToken
+  POST       oauth/token/refresh ... passport.token.refresh › Laravel\Passport › TransientTokenController@refresh
+  GET|HEAD   sanctum/csrf-cookie .............. sanctum.csrf-cookie › Laravel\Sanctum › CsrfCookieController@show
+  GET|HEAD   storage/{path} ....................................................................... storage.local
+
+                                                                                              Showing [12] routes
+

@@ -1,0 +1,56 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes +FollowSymLinks
+    </IfModule>
+
+    # Increase PHP upload limits
+    php_value upload_max_filesize 50M
+    php_value post_max_size 50M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 256M
+    php_value max_file_uploads 20
+    
+    RewriteEngine On
+
+    # ============================================
+    # CRITICAL: SERVE STORAGE FILES DIRECTLY (FOR ALL HOSTS)
+    # MUST BE FIRST - BEFORE ANY OTHER RULES
+    # ============================================
+    RewriteCond %{REQUEST_URI} ^/storage/
+    RewriteRule .* - [L]
+    
+    # ============================================
+    # CRITICAL: MAIN DOMAIN → REDIRECT TO VERCEL
+    # ============================================
+    
+    # If accessing main domain (NOT api.) → Redirect to Vercel
+    RewriteCond %{HTTP_HOST} ^(www\.)?hypermarket\.co\.ke$ [NC]
+    RewriteRule ^(.*)$ https://lando-hypermarket.vercel.app/$1 [R=301,L]
+    
+    # ============================================
+    # API SUBDOMAIN → CONTINUE TO LARAVEL
+    # ============================================
+    
+    # Only process Laravel routing for api. subdomain
+    RewriteCond %{HTTP_HOST} ^api\.hypermarket\.co\.ke$ [NC]
+    
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Laravel Front Controller
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+

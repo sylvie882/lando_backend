@@ -1,0 +1,27 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#6738
+    [34mall[39m: [
+      [34;4mApp\Models\User[39;24m {#6737
+        [34mid[39m: [35m3[39m,
+        [34mname[39m: "[32mAdmin User[39m",
+        [34memail[39m: "[32madmin@example.com[39m",
+        [34mphone[39m: "[32m254712345678[39m",
+        [34memail_verified_at[39m: [36mnull[39m,
+        #[33mpassword[39m: "[32m$2y$12$L0oAx0EgbTyhdjCEJh5cC.RZ7PzigGFZ0V1/yaMElq4ON11TuOsGO[39m",
+        [34mrole[39m: "[32madmin[39m",
+        [34mavatar[39m: [36mnull[39m,
+        [34mdate_of_birth[39m: [36mnull[39m,
+        [34mgender[39m: [36mnull[39m,
+        [34mpreferences[39m: [36mnull[39m,
+        [34mloyalty_points[39m: "[32m0.00[39m",
+        [34mgoogle_id[39m: [36mnull[39m,
+        [34mfacebook_id[39m: [36mnull[39m,
+        [34mis_active[39m: [35m1[39m,
+        #[33mremember_token[39m: [36mnull[39m,
+        [34mcreated_at[39m: "[32m2025-12-03 17:52:39[39m",
+        [34mupdated_at[39m: "[32m2025-12-03 17:52:39[39m",
+        [34mdeleted_at[39m: [36mnull[39m,
+        +[1mis_admin[22m: [36mtrue[39m,
+      },
+    ],
+  }
+

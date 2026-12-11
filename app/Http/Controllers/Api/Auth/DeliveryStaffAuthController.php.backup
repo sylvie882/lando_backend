@@ -1,0 +1,189 @@
+<?php
+
+namespace App\Http\Controllers\Api\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Models\DeliveryStaff;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+
+class DeliveryStaffAuthController extends Controller
+{
+    /**
+     * Login for delivery staff
+     */
+    public function login(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'email' => 'required_without:phone|email',
+            'phone' => 'required_without:email|string',
+            'password' => 'required|string',
+            'device_token' => 'nullable|string',
+            'device_type' => 'nullable|in:android,ios,web'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        // Find delivery staff by email or phone
+        $staff = DeliveryStaff::where(function($query) use ($request) {
+            if ($request->has('email')) {
+                $query->where('email', $request->email);
+            } elseif ($request->has('phone')) {
+                $query->where('phone', $request->phone);
+            }
+        })->first();
+
+        if (!$staff) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid credentials'
+            ], 401);
+        }
+
+        // Check account status
+        if ($staff->status !== 'active') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Account is ' . $staff->status
+            ], 403);
+        }
+
+        // Verify password
+        if (!Hash::check($request->password, $staff->password)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid credentials'
+            ], 401);
+        }
+
+        // Create token
+        $token = $staff->createToken('delivery-staff-token', ['delivery_staff'])->plainTextToken;
+
+        // Update last login
+        $staff->update([
+            'last_login_at' => now(),
+            'is_online' => true,
+            'device_token' => $request->device_token,
+            'device_type' => $request->device_type
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Login successful',
+            'data' => [
+                'staff' => $staff,
+                'token' => $token,
+                'token_type' => 'Bearer'
+            ]
+        ]);
+    }
+
+    /**
+     * Logout delivery staff
+     */
+    public function logout(Request $request)
+    {
+        $staff = $request->user();
+
+        // Update online status
+        $staff->update(['is_online' => false]);
+
+        // Revoke current token
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Successfully logged out'
+        ]);
+    }
+
+    /**
+     * Get delivery staff profile
+     */
+    public function profile(Request $request)
+    {
+        $staff = $request->user();
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'staff' => $staff,
+                'stats' => $staff->getStats(),
+                'active_deliveries' => $staff->activeDeliveries()
+                    ->with(['order.user', 'order.address'])
+                    ->get(),
+                'recent_deliveries' => $staff->deliveries()
+                    ->orderBy('created_at', 'desc')
+                    ->limit(10)
+                    ->with(['order.user'])
+                    ->get()
+            ]
+        ]);
+    }
+
+    /**
+     * Update delivery staff profile
+     */
+    public function updateProfile(Request $request)
+    {
+        $staff = $request->user();
+
+        $validator = Validator::make($request->all(), [
+            'name' => 'sometimes|string|max:255',
+            'phone' => 'sometimes|string|max:20|unique:delivery_staff,phone,' . $staff->id,
+            'address' => 'sometimes|string|max:500',
+            'vehicle_type' => 'sometimes|in:bike,car,scooter,motorcycle,van,truck',
+            'vehicle_number' => 'sometimes|string|max:50'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        $staff->update($request->only([
+            'name', 'phone', 'address', 'vehicle_type', 'vehicle_number'
+        ]));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Profile updated successfully',
+            'data' => $staff
+        ]);
+    }
+
+    /**
+     * Update online status
+     */
+    public function updateOnlineStatus(Request $request)
+    {
+        $staff = $request->user();
+
+        $validator = Validator::make($request->all(), [
+            'is_online' => 'required|boolean',
+            'latitude' => 'nullable|required_if:is_online,true|numeric|between:-90,90',
+            'longitude' => 'nullable|required_if:is_online,true|numeric|between:-180,180'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        if ($request->has('latitude') && $request->has('longitude')) {
+            $staff->updateLocation($request->latitude, $request->longitude, $request->is_online);
+        } else {
+            $staff->update(['is_online' => $request->is_online]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Online status updated',
+            'data' => [
+                'is_online' => $staff->is_online,
+                'current_location' => $staff->current_location
+            ]
+        ]);
+    }
+}

@@ -1,0 +1,293 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\CartController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\DeliveryController;
+use App\Http\Controllers\Api\AddressController;
+use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\ReviewController;
+use App\Http\Controllers\Api\PromotionController;
+use App\Http\Controllers\Api\SubscriptionController;
+use App\Http\Controllers\Api\WishlistController;
+use App\Http\Controllers\Api\SupportController;
+use App\Http\Controllers\Api\AdminController;
+use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\BannerController;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+*/
+
+// Public routes
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+Route::get('/social/google', [AuthController::class, 'redirectToGoogle']);
+Route::get('/social/google/callback', [AuthController::class, 'handleGoogleCallback']);
+
+// ADMIN LOGIN - Separate public endpoint for admin authentication
+Route::post('/admin/login', [AuthController::class, 'adminLogin']);
+
+// Debug endpoints (public)
+Route::get('/debug-login', [AuthController::class, 'debugLogin']);
+Route::post('/check-email', [AuthController::class, 'checkEmail']);
+Route::post('/check-phone', [AuthController::class, 'checkPhone']);
+
+Route::post('/support/public', [SupportController::class, 'storePublic']);
+
+// Public order tracking
+Route::post('/track-order', [OrderController::class, 'trackPublic']);
+
+Route::get('/banners', [BannerController::class, 'index']);
+Route::get('/banners/homepage', [BannerController::class, 'getHomepageBanners']);
+Route::post('/banners/{id}/track-click', [BannerController::class, 'trackClick']);
+
+// Products
+Route::get('/products', [ProductController::class, 'index']);
+Route::get('/products/featured', [ProductController::class, 'featured']);
+Route::get('/products/search', [ProductController::class, 'searchAutocomplete']);
+Route::get('/products/{id}', [ProductController::class, 'show']);
+Route::get('/products/{id}/related', [ProductController::class, 'related']);
+Route::get('/products/{id}/reviews', [ReviewController::class, 'productReviews']);
+
+// Categories
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/categories/tree', [CategoryController::class, 'tree']);
+Route::get('/categories/{id}', [CategoryController::class, 'show']);
+Route::get('/categories/slug/{slug}', [CategoryController::class, 'bySlug']);
+
+// Reviews
+Route::get('/reviews', [ReviewController::class, 'index']);
+
+// Promotions
+Route::get('/promotions', [PromotionController::class, 'index']);
+Route::post('/promotions/validate', [PromotionController::class, 'validateCode']);
+
+// Add this route for admin auth check
+Route::middleware('auth:sanctum')->get('/admin/check-auth', [AuthController::class, 'checkRole']);
+
+// Protected routes (require authentication)
+Route::middleware('auth:sanctum')->group(function () {
+    // Auth
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/user', [AuthController::class, 'user']);
+    Route::put('/profile', [AuthController::class, 'updateProfile']);
+    Route::post('/change-password', [AuthController::class, 'changePassword']);
+    Route::post('/user/deactivate', [AuthController::class, 'deactivateAccount']);
+    Route::get('/user/check-role', [AuthController::class, 'checkRole']);
+    
+    // Addresses
+    Route::apiResource('addresses', AddressController::class);
+    Route::post('/addresses/{id}/default', [AddressController::class, 'setDefault']);
+    Route::post('/addresses/validate', [AddressController::class, 'validateAddress']);
+    
+    // Cart
+    Route::get('/cart', [CartController::class, 'show']);
+    Route::post('/cart/add', [CartController::class, 'addItem']);
+    Route::put('/cart/items/{itemId}', [CartController::class, 'updateItem']);
+    Route::delete('/cart/items/{itemId}', [CartController::class, 'removeItem']);
+    Route::delete('/cart/clear', [CartController::class, 'clear']);
+    Route::get('/cart/count', [CartController::class, 'count']);
+    Route::post('/cart/apply-promo', [CartController::class, 'applyPromotion']);
+    
+    // Orders
+    Route::apiResource('orders', OrderController::class)->except(['update', 'destroy']);
+    Route::post('/orders/{id}/cancel', [OrderController::class, 'cancel']);
+    Route::post('/orders/{id}/verify-delivery-otp', [OrderController::class, 'verifyDeliveryOTP']);
+    Route::get('/orders/{id}/generate-delivery-qr', [OrderController::class, 'generateDeliveryQR']);
+    Route::get('/orders/track/{identifier}', [OrderController::class, 'track']);
+    Route::get('/orders/{id}/live-tracking', [OrderController::class, 'getLiveTracking']);
+    Route::get('/orders/{id}/tracking', [OrderController::class, 'getOrderTracking']);
+    Route::post('/checkout', [OrderController::class, 'store']);
+    
+    // Payments
+    Route::get('/payment/methods', [PaymentController::class, 'getPaymentMethods']);
+    Route::post('/payment/intent', [PaymentController::class, 'createPaymentIntent']);
+    Route::post('/orders/{orderId}/pay', [PaymentController::class, 'processPayment']);
+    Route::get('/payment/history', [PaymentController::class, 'paymentHistory']);
+    
+    // Delivery tracking (for customers)
+    Route::get('/orders/{orderId}/track-delivery', [DeliveryController::class, 'trackDelivery']);
+    
+    // Reviews
+    Route::apiResource('reviews', ReviewController::class)->except(['index']);
+    Route::get('/my-reviews', [ReviewController::class, 'myReviews']);
+    Route::post('/reviews/{id}/helpful', [ReviewController::class, 'markHelpful']);
+    
+    // Wishlist
+    Route::get('/wishlist', [WishlistController::class, 'index']); // List all wishlist items
+    Route::post('/wishlist/{productId}', [WishlistController::class, 'add']); // Add product to wishlist
+    Route::delete('/wishlist/{productId}', [WishlistController::class, 'remove']); // Remove product from wishlist
+    Route::get('/wishlist/check/{productId}', [WishlistController::class, 'check']); // Check if product is in wishlist
+    Route::get('/wishlist/count', [WishlistController::class, 'count']); // Get wishlist item count
+    Route::post('/wishlist/{productId}/move-to-cart', [WishlistController::class, 'moveToCart']); // Move item to cart
+
+
+    // Subscriptions
+    Route::apiResource('subscriptions', SubscriptionController::class);
+    Route::post('/subscriptions/{id}/cancel', [SubscriptionController::class, 'cancel']);
+    Route::post('/subscriptions/{id}/pause', [SubscriptionController::class, 'pause']);
+    Route::post('/subscriptions/{id}/resume', [SubscriptionController::class, 'resume']);
+    Route::post('/subscriptions/{id}/skip', [SubscriptionController::class, 'skipDelivery']);
+    Route::get('/subscriptions/upcoming', [SubscriptionController::class, 'upcomingDeliveries']);
+    Route::get('/subscriptions/{id}/history', [SubscriptionController::class, 'history']);
+    
+    // Support
+    Route::apiResource('support/tickets', SupportController::class);
+    Route::post('/support/tickets/{ticketId}/messages', [SupportController::class, 'addMessage']);
+    Route::post('/support/tickets/{ticketId}/close', [SupportController::class, 'closeTicket']);
+    
+    // Product review endpoints
+    Route::get('/products/{id}/top-review', [ProductController::class, 'getTopReview']);
+    Route::get('/products/{id}/review-stats', [ProductController::class, 'reviewStats']);
+        
+    // Notifications
+    Route::apiResource('notifications', NotificationController::class)->except(['store', 'update']);
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead']);
+    Route::delete('/notifications', [NotificationController::class, 'clearAll']);
+    Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount']);
+    Route::get('/notifications/settings', [NotificationController::class, 'settings']);
+    Route::put('/notifications/settings', [NotificationController::class, 'updateSettings']);
+});
+
+// Quick and easy solution: Create middleware classes right now
+
+// Option 1: Quickest fix - Create middleware classes via artisan
+// Run these commands in your terminal:
+// php artisan make:middleware AdminMiddleware
+// php artisan make:middleware RoleMiddleware
+
+// Option 2: TEMPORARY FIX - Remove middleware checks temporarily for testing
+// ADMIN ROUTES - TEMPORARY: Remove admin check for testing
+Route::prefix('admin')->middleware(['auth:sanctum'])->group(function () {
+    // Dashboard
+    Route::get('/dashboard', [AdminController::class, 'dashboardStats']);
+    Route::get('/system-info', [AdminController::class, 'systemInfo']);
+    Route::post('/clear-cache', [AdminController::class, 'clearCache']);
+    
+    // Reports
+    Route::get('/sales-report', [AdminController::class, 'salesReport']);
+    
+    // User Management
+    Route::get('/users', [AdminController::class, 'getUsers']);
+    Route::post('/users', [AdminController::class, 'createUser']);
+    Route::put('/users/{id}', [AdminController::class, 'updateUser']);
+    Route::delete('/users/{id}', [AdminController::class, 'deleteUser']);
+    Route::post('/users/{id}/toggle-status', [AdminController::class, 'toggleUserStatus']);
+    
+    // Products Management
+    Route::get('/products', [AdminController::class, 'getProducts']);
+    Route::post('/products', [AdminController::class, 'createProduct']);
+    Route::put('/products/{id}', [AdminController::class, 'updateProduct']);
+    Route::delete('/products/{id}', [AdminController::class, 'deleteProduct']);
+    Route::post('/products/bulk-upload', [AdminController::class, 'uploadProductsBulk']);
+    Route::post('/products/bulk-stock', [AdminController::class, 'bulkUpdateStock']);
+    Route::get('/products/export', [AdminController::class, 'exportProducts']);
+    
+    // ✅ FIXED: Categories Management routes
+    Route::get('/categories', [CategoryController::class, 'adminIndex']);
+    Route::post('/categories', [CategoryController::class, 'store']);
+    Route::put('/categories/{id}', [CategoryController::class, 'update']);
+    Route::delete('/categories/{id}', [CategoryController::class, 'destroy']);
+    Route::get('/categories/tree', [CategoryController::class, 'adminTree']);
+    
+    
+    // Orders Management
+    Route::get('/orders', [AdminController::class, 'getOrders']);
+    Route::get('/orders/{id}', [AdminController::class, 'getOrderDetails']);
+    Route::put('/orders/{id}/status', [AdminController::class, 'updateOrderStatus']);
+    Route::get('/orders/{id}/tracking-history', [OrderController::class, 'getTrackingHistory']);
+
+    // Banner Management
+    Route::get('/banners', [BannerController::class, 'adminIndex']);
+    Route::get('/banners/stats', [BannerController::class, 'getStats']);
+    Route::post('/banners', [BannerController::class, 'store']);
+    Route::get('/banners/{id}', [BannerController::class, 'show']);
+    Route::put('/banners/{id}', [BannerController::class, 'update']);
+    Route::delete('/banners/{id}', [BannerController::class, 'destroy']);
+    Route::get('/banners/{id}/stats', [BannerController::class, 'getBannerStats']);
+
+    // Promotions Management
+    Route::get('/promotions', [PromotionController::class, 'adminIndex']);
+    Route::post('/promotions', [PromotionController::class, 'store']);
+    Route::put('/promotions/{id}', [PromotionController::class, 'update']);
+    Route::delete('/promotions/{id}', [PromotionController::class, 'destroy']);
+    Route::get('/promotions/stats', [PromotionController::class, 'stats']);
+    
+    // Reviews Management
+    Route::get('/reviews/pending', [ReviewController::class, 'pendingReviews']);
+    Route::post('/reviews/{id}/approve', [ReviewController::class, 'approveReview']);
+    Route::post('/reviews/{id}/reject', [ReviewController::class, 'rejectReview']);
+    
+    // Support Management
+    Route::get('/support/tickets', [SupportController::class, 'adminIndex']);
+    Route::put('/support/tickets/{id}/assign', [SupportController::class, 'assignTicket']);
+    Route::put('/support/tickets/{id}/status', [SupportController::class, 'updateStatus']);
+    Route::get('/support/stats', [SupportController::class, 'stats']);
+    
+    // Delivery Management
+    Route::post('/orders/{orderId}/assign-delivery', [DeliveryController::class, 'assignDelivery']);
+    Route::post('/delivery/bulk-assign', [DeliveryController::class, 'bulkAssign']);
+    Route::get('/deliveries', [DeliveryController::class, 'adminIndex']);
+    Route::get('/deliveries/{id}/tracking', [DeliveryController::class, 'getDeliveryTracking']);
+    
+    // Payments Management
+    Route::get('/payments', [PaymentController::class, 'adminIndex']);
+    Route::post('/payments/{paymentId}/refund', [PaymentController::class, 'refund']);
+    
+    // System
+    Route::get('/analytics', [AdminController::class, 'dashboardStats']);
+});
+
+// Delivery Staff routes - TEMPORARY: Remove role check
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::prefix('delivery')->group(function () {
+        Route::get('/my-deliveries', [DeliveryController::class, 'myDeliveries']);
+        Route::post('/{id}/update-location', [DeliveryController::class, 'updateLocation']);
+        Route::post('/{id}/start', [DeliveryController::class, 'startDelivery']);
+        Route::post('/{id}/complete', [DeliveryController::class, 'completeDelivery']);
+        Route::put('/{id}/status', [DeliveryController::class, 'updateStatus']);
+        Route::post('/{id}/verify', [DeliveryController::class, 'verifyDelivery']);
+        Route::get('/{id}/route', [DeliveryController::class, 'getRoute']);
+    });
+});
+
+// Vendor routes - TEMPORARY: Remove role check
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::prefix('vendor')->group(function () {
+        Route::get('/dashboard', [AdminController::class, 'vendorDashboard']);
+        Route::get('/orders', [OrderController::class, 'vendorOrders']);
+        Route::get('/products', [ProductController::class, 'vendorProducts']);
+    });
+});
+
+// Test route to check upload limits
+Route::get('/upload-limits', function() {
+    return response()->json([
+        'upload_max_filesize' => ini_get('upload_max_filesize'),
+        'post_max_size' => ini_get('post_max_size'),
+        'memory_limit' => ini_get('memory_limit'),
+        'max_execution_time' => ini_get('max_execution_time'),
+        'max_input_time' => ini_get('max_input_time'),
+        'max_file_uploads' => ini_get('max_file_uploads'),
+    ]);
+});
+
+// Fallback route for testing API
+Route::get('/api-status', function() {
+    return response()->json([
+        'status' => 'API is running',
+        'timestamp' => now(),
+        'version' => '1.0.0'
+    ]);
+});

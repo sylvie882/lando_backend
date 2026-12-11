@@ -1,0 +1,16 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+// Debug - this will show in logs if file is loaded
+\Log::info('API routes file loading started: ' . now());
+
+// Simple test route
+Route::get('/api-test', function() {
+    return response()->json(['message' => 'API test route works']);
+});
+
+// Check the log file
+echo "Routes file modified. Now run:\n";
+echo "php artisan route:list\n";
+echo "tail -f storage/logs/laravel.log\n";

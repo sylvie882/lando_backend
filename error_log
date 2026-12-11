@@ -1,0 +1,888 @@
+[26-Dec-2025 11:50:40 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:50:40 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:52:31 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:52:31 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:52:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:52:34 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:52:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:52:35 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:52:40 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:52:40 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 11:54:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/hypermar/public_html/vendor/composer/platform_check.php on line 22
+[26-Dec-2025 11:54:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/hypermar/public_html/vendor/composer/platform_check.php on line 22
+[26-Dec-2025 11:54:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/hypermar/public_html/vendor/composer/platform_check.php on line 22
+[26-Dec-2025 11:54:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/hypermar/public_html/vendor/composer/platform_check.php on line 22
+[26-Dec-2025 11:54:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/hypermar/public_html/vendor/composer/platform_check.php on line 22
+[26-Dec-2025 11:54:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/hypermar/public_html/vendor/composer/platform_check.php on line 22
+[26-Dec-2025 11:54:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/hypermar/public_html/vendor/composer/platform_check.php on line 22
+[26-Dec-2025 12:04:12 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:04:12 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:04:12 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:26:16 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:26:16 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:26:16 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:26:20 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:26:20 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:26:20 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:42:00 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:42:00 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:42:00 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:42:03 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:42:03 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:42:03 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:43:20 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:43:20 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:43:20 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:43:23 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:43:23 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:43:23 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:45:58 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:45:58 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:45:58 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:46:08 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:46:08 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:46:08 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:49:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:49:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:49:34 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:49:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:49:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:49:35 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:01 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:01 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:01 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:07 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:07 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:07 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:11 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:11 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 12:51:11 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:21 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:21 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:22 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:22 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:22 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:22 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:22 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:22 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:24 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:24 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:24 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:24 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:24 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:24 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:25 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:25 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:25 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:26 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:26 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:26 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:27 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:27 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:01:27 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:23 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:23 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:23 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:26 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:26 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:26 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:30 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:30 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:30 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:31 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:31 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:04:31 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:20:39 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:20:39 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:20:39 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:20:40 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:20:40 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:20:40 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:32:01 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:32:01 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:32:01 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:43:07 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:43:07 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 13:43:07 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:04:02 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:04:02 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:04:02 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:04:11 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:04:11 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:04:11 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:16 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:16 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:16 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:19 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:19 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:19 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:20 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:20 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:20 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:21 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:21 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:06:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:08:29 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:08:29 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:08:29 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:08:36 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:08:36 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:08:36 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:11:08 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:11:08 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:11:08 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:11:16 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:11:16 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:11:16 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:17:31 UTC] PHP Fatal error:  Uncaught RuntimeException: A facade root has not been set. in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:360
+Stack trace:
+#0 /home/hypermar/public_html/test_storage.php(7): Illuminate\Support\Facades\Facade::__callStatic()
+#1 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php on line 360
+[26-Dec-2025 14:22:02 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:22:02 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:22:02 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:22:06 UTC] PHP Fatal error:  Uncaught RuntimeException: A facade root has not been set. in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:360
+Stack trace:
+#0 /home/hypermar/public_html/test_storage.php(7): Illuminate\Support\Facades\Facade::__callStatic()
+#1 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php on line 360
+[26-Dec-2025 14:22:09 UTC] PHP Fatal error:  Uncaught RuntimeException: A facade root has not been set. in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:360
+Stack trace:
+#0 /home/hypermar/public_html/test_storage.php(7): Illuminate\Support\Facades\Facade::__callStatic()
+#1 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php on line 360
+[26-Dec-2025 14:22:45 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:22:45 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:22:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:26:03 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:26:03 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:26:03 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:26:06 UTC] PHP Fatal error:  Uncaught RuntimeException: A facade root has not been set. in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:360
+Stack trace:
+#0 /home/hypermar/public_html/test_storage.php(7): Illuminate\Support\Facades\Facade::__callStatic()
+#1 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php on line 360
+[26-Dec-2025 14:27:09 UTC] PHP Fatal error:  Uncaught RuntimeException: A facade root has not been set. in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:360
+Stack trace:
+#0 /home/hypermar/public_html/test_storage.php(7): Illuminate\Support\Facades\Facade::__callStatic()
+#1 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php on line 360
+[26-Dec-2025 14:27:13 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:27:13 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:27:13 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:27:21 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:27:21 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:27:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:32:01 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:32:01 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:32:01 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:32:05 UTC] PHP Fatal error:  Uncaught RuntimeException: A facade root has not been set. in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:360
+Stack trace:
+#0 /home/hypermar/public_html/test_storage.php(7): Illuminate\Support\Facades\Facade::__callStatic()
+#1 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php on line 360
+[26-Dec-2025 14:38:33 UTC] PHP Fatal error:  Uncaught RuntimeException: A facade root has not been set. in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:360
+Stack trace:
+#0 /home/hypermar/public_html/test_storage.php(7): Illuminate\Support\Facades\Facade::__callStatic()
+#1 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php on line 360
+[26-Dec-2025 14:38:37 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:38:37 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:38:37 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:39:08 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:39:08 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:39:08 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:33 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:33 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:33 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:43 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:43 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:43 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:47 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:47 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:42:47 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:43:13 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:43:13 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:43:13 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:43:15 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:43:15 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:43:15 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:30 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:30 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:30 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:32 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:32 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:32 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:34 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:35 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:36 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:36 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:36 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:45:39 UTC] PHP Fatal error:  Uncaught RuntimeException: A facade root has not been set. in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:360
+Stack trace:
+#0 /home/hypermar/public_html/test_storage.php(7): Illuminate\Support\Facades\Facade::__callStatic()
+#1 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php on line 360
+[26-Dec-2025 14:54:19 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:54:19 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:54:19 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:54:59 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:54:59 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:54:59 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 14:55:03 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/public_html/bootstrap/app.php on line 8 and defined in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/public_html/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/public_html/test_storage.php(3): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:24:17 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:24:17 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:24:17 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:24:22 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:24:22 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:24:22 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:35:16 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:35:16 UTC] PHP Warning:  require(/home/hypermar/public_html/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:35:16 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/hypermar/public_html/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/hypermar/public_html/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/hypermar/public_html/index.php on line 14
+[26-Dec-2025 15:52:07 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:52:07 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:52:07 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:52:07 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:52:07 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:52:08 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:52:08 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:52:26 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:55:14 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:55:29 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:55:53 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:57:01 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:57:01 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:57:01 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:57:01 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:57:01 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:57:01 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 15:57:02 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 16:09:19 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 16:42:18 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 16:42:23 UTC] PHP Fatal error:  Uncaught TypeError: Illuminate\Foundation\Configuration\ApplicationBuilder::withRouting(): Argument #1 ($using) must be of type ?Closure, string given, called in /home/hypermar/landoranch/bootstrap/app.php on line 8 and defined in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:152
+Stack trace:
+#0 /home/hypermar/landoranch/bootstrap/app.php(8): Illuminate\Foundation\Configuration\ApplicationBuilder->withRouting()
+#1 /home/hypermar/landoranch/artisan(14): require_once('/home/hypermar/...')
+#2 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php on line 152
+[26-Dec-2025 16:54:41 UTC] PHP Fatal error:  Uncaught Illuminate\Contracts\Container\BindingResolutionException: Target [Illuminate\Contracts\Console\Kernel] is not instantiable. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1456
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1170): Illuminate\Container\Container->notInstantiable()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#6 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#7 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1456
+[26-Dec-2025 16:54:41 UTC] PHP Fatal error:  Uncaught Illuminate\Contracts\Container\BindingResolutionException: Target [Illuminate\Contracts\Console\Kernel] is not instantiable. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1456
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1170): Illuminate\Container\Container->notInstantiable()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#6 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#7 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1456
+[26-Dec-2025 16:54:41 UTC] PHP Fatal error:  Uncaught Illuminate\Contracts\Container\BindingResolutionException: Target [Illuminate\Contracts\Console\Kernel] is not instantiable. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1456
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1170): Illuminate\Container\Container->notInstantiable()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#6 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#7 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1456
+[26-Dec-2025 16:54:41 UTC] PHP Fatal error:  Uncaught Illuminate\Contracts\Container\BindingResolutionException: Target [Illuminate\Contracts\Console\Kernel] is not instantiable. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1456
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1170): Illuminate\Container\Container->notInstantiable()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#6 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#7 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1456
+[26-Dec-2025 16:54:42 UTC] PHP Fatal error:  Uncaught Illuminate\Contracts\Container\BindingResolutionException: Target [Illuminate\Contracts\Console\Kernel] is not instantiable. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1456
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1170): Illuminate\Container\Container->notInstantiable()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#6 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#7 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1456
+[26-Dec-2025 16:56:42 UTC] PHP Fatal error:  Uncaught ReflectionException: Class "App\Console\Kernel" does not exist in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1161
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1161): ReflectionClass->__construct()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#10 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#11 {main}
+
+Next Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Console\Kernel] does not exist. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1163
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#9 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#10 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1163
+[26-Dec-2025 16:56:43 UTC] PHP Fatal error:  Uncaught ReflectionException: Class "App\Console\Kernel" does not exist in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1161
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1161): ReflectionClass->__construct()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#10 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#11 {main}
+
+Next Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Console\Kernel] does not exist. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1163
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#9 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#10 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1163
+[26-Dec-2025 16:56:43 UTC] PHP Fatal error:  Uncaught ReflectionException: Class "App\Console\Kernel" does not exist in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1161
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1161): ReflectionClass->__construct()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#10 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#11 {main}
+
+Next Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Console\Kernel] does not exist. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1163
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#9 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#10 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1163
+[26-Dec-2025 16:56:43 UTC] PHP Fatal error:  Uncaught ReflectionException: Class "App\Console\Kernel" does not exist in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1161
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1161): ReflectionClass->__construct()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#10 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#11 {main}
+
+Next Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Console\Kernel] does not exist. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1163
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#9 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#10 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1163
+[26-Dec-2025 16:56:43 UTC] PHP Fatal error:  Uncaught ReflectionException: Class "App\Console\Kernel" does not exist in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1161
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1161): ReflectionClass->__construct()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#10 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#11 {main}
+
+Next Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Console\Kernel] does not exist. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1163
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1233): Illuminate\Foundation\Application->make()
+#9 /home/hypermar/landoranch/artisan(16): Illuminate\Foundation\Application->handleCommand()
+#10 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1163
+[26-Dec-2025 17:05:13 UTC] PHP Fatal error:  Uncaught ReflectionException: Class "App\Exceptions\Handler" does not exist in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1161
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1161): ReflectionClass->__construct()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(291): Illuminate\Foundation\Application->make()
+#10 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(210): Illuminate\Foundation\Bootstrap\HandleExceptions->getExceptionHandler()
+#11 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(192): Illuminate\Foundation\Bootstrap\HandleExceptions->renderForConsole()
+#12 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#13 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->Illuminate\Foundation\Bootstrap\{closure}()
+#14 {main}
+
+Next Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Exceptions\Handler] does not exist. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1163
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(291): Illuminate\Foundation\Application->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(210): Illuminate\Foundation\Bootstrap\HandleExceptions->getExceptionHandler()
+#10 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(192): Illuminate\Foundation\Bootstrap\HandleExceptions->renderForConsole()
+#11 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#12 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->Illuminate\Foundation\Bootstrap\{closure}()
+#13 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1163
+[26-Dec-2025 17:05:13 UTC] PHP Fatal error:  Uncaught ReflectionException: Class "App\Exceptions\Handler" does not exist in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1161
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1161): ReflectionClass->__construct()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(291): Illuminate\Foundation\Application->make()
+#10 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(210): Illuminate\Foundation\Bootstrap\HandleExceptions->getExceptionHandler()
+#11 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(192): Illuminate\Foundation\Bootstrap\HandleExceptions->renderForConsole()
+#12 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(234): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#13 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate\Foundation\Bootstrap\HandleExceptions->handleShutdown()
+#14 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->Illuminate\Foundation\Bootstrap\{closure}()
+#15 {main}
+
+Next Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Exceptions\Handler] does not exist. in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php:1163
+Stack trace:
+#0 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#1 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#2 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(414): Illuminate\Foundation\Application->resolve()
+#3 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(1154): Illuminate\Container\Container->Illuminate\Container\{closure}()
+#4 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(972): Illuminate\Container\Container->build()
+#5 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\Container\Container->resolve()
+#6 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php(903): Illuminate\Foundation\Application->resolve()
+#7 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\Container\Container->make()
+#8 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(291): Illuminate\Foundation\Application->make()
+#9 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(210): Illuminate\Foundation\Bootstrap\HandleExceptions->getExceptionHandler()
+#10 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(192): Illuminate\Foundation\Bootstrap\HandleExceptions->renderForConsole()
+#11 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(234): Illuminate\Foundation\Bootstrap\HandleExceptions->handleException()
+#12 /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate\Foundation\Bootstrap\HandleExceptions->handleShutdown()
+#13 [internal function]: Illuminate\Foundation\Bootstrap\HandleExceptions->Illuminate\Foundation\Bootstrap\{closure}()
+#14 {main}
+  thrown in /home/hypermar/landoranch/vendor/laravel/framework/src/Illuminate/Container/Container.php on line 1163
+[28-Dec-2025 08:11:16 UTC] PHP Fatal error:  Cannot redeclare App\Http\Controllers\Api\ProductController::calculateLoyaltyTier() in /home/hypermar/landoranch/app/Http/Controllers/Api/ProductController.php on line 2143
+[28-Dec-2025 08:20:30 UTC] PHP Fatal error:  Cannot redeclare App\Http\Controllers\Api\ProductController::calculateLoyaltyTier() in /home/hypermar/landoranch/app/Http/Controllers/Api/ProductController.php on line 2156
+[30-Dec-2025 20:55:37 UTC] PHP Parse error:  Unmatched '}' in app/Http/Controllers/Api/DeliveryStaffController.php on line 168
+[18-Jan-2026 07:01:50 UTC] PHP Fatal error:  Cannot redeclare App\Http\Controllers\Api\OrderController::getStatusDescription() in /home/hypermar/landoranch/app/Http/Controllers/Api/OrderController.php on line 1365
