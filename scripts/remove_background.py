@@ -22,7 +22,7 @@ def main() -> int:
 
     session = new_session(model_name)
     result = remove(source.read_bytes(), session=session)
-    if not isinstance(result, bytes) or not result.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+    if not isinstance(result, bytes) or not result.startswith(bytes([137, 80, 78, 71, 13, 10, 26, 10])):
         print("rembg did not return a valid PNG.", file=sys.stderr)
         return 1
 
