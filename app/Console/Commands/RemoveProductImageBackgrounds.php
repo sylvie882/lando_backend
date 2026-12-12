@@ -58,7 +58,6 @@ class RemoveProductImageBackgrounds extends Command
                         $filename = pathinfo($item['path'], PATHINFO_FILENAME) . '-nobg.png';
                         $newPath = ($directory === '.' ? '' : $directory . '/') . $filename;
                         Storage::disk('public')->put($newPath, $result['png']);
-                        $item['product']->setAttribute($item['field'], $item['value']);
                         if ($item['field'] === 'gallery') {
                             $gallery = is_array($item['product']->gallery) ? $item['product']->gallery : [];
                             $gallery[$item['index']] = $newPath;
