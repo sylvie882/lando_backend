@@ -222,6 +222,84 @@ class PaymentController extends Controller
     }
 
     /**
+     * Query the Safaricom STK request and return the authoritative payment state.
+     * The checkout request ID is not sufficient on its own: the caller must also
+     * own the order (authenticated account or matching guest session).
+     */
+    public function queryStatus(Request $request, $checkoutId)
+    {
+        $payment = Payment::where('provider_reference', $checkoutId)
+            ->with('order')
+            ->first();
+
+        if (!$payment || !$payment->order) {
+            return response()->json(['message' => 'Payment request not found'], 404);
+        }
+
+        $order = $payment->order;
+        if ($request->user()) {
+            if ((int) $order->user_id !== (int) $request->user()->id) {
+                return response()->json(['message' => 'Unauthorized'], 403);
+            }
+        } else {
+            $guestId = $request->header('X-Guest-Id') ?: $request->input('guest_id');
+            if (!$guestId || $order->session_id !== $guestId || $order->user_id !== null) {
+                return response()->json(['message' => 'Unauthorized'], 403);
+            }
+        }
+
+        if (in_array($payment->status, ['completed', 'failed'], true)) {
+            return response()->json([
+                'status' => $payment->status,
+                'payment_status' => $order->payment_status,
+                'order_status' => $order->status,
+                'order_number' => $order->order_number,
+                'receipt' => $payment->transaction_id,
+            ]);
+        }
+
+        $result = $this->mpesaService->queryStatus($checkoutId);
+        if (!$result) {
+            return response()->json(['message' => 'Unable to query Safaricom at this time', 'status' => 'pending'], 502);
+        }
+
+        $resultCode = $result['ResultCode'] ?? null;
+        $responseCode = $result['ResponseCode'] ?? null;
+
+        if ((string) $responseCode === '0' && (string) $resultCode === '0') {
+            $payment->status = 'completed';
+            $payment->transaction_id = $payment->transaction_id ?: ('MPESA-' . $checkoutId);
+            $payment->payment_response = $result;
+            $payment->save();
+
+            if ($order->payment_status !== 'paid') {
+                $order->payment_status = 'paid';
+                $order->status = 'confirmed';
+                $order->confirmed_at = now();
+                $order->save();
+                $order->addTrackingEvent('confirmed', [
+                    'title' => 'Payment Confirmed',
+                    'description' => 'Payment confirmed by Safaricom STK status query.',
+                    'icon' => '💰',
+                ]);
+            }
+        } elseif ((string) $responseCode === '0' && $resultCode !== null && (string) $resultCode !== '') {
+            $payment->status = 'failed';
+            $payment->error_message = $result['ResultDesc'] ?? 'M-Pesa payment was not completed';
+            $payment->payment_response = $result;
+            $payment->save();
+        }
+
+        return response()->json([
+            'status' => $payment->fresh()->status,
+            'payment_status' => $order->fresh()->payment_status,
+            'order_status' => $order->fresh()->status,
+            'order_number' => $order->order_number,
+            'message' => $result['ResultDesc'] ?? 'Payment is still being processed',
+        ]);
+    }
+
+    /**
      * Create payment intent stub (Stripe disabled)
      */
     public function createPaymentIntent(Request $request)
