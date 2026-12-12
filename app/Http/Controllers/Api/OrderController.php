@@ -645,8 +645,10 @@ class OrderController extends Controller
                 ], 404);
             }
 
-            // Verify email matches order (check user email)
-            if ($order->user->email !== $request->email) {
+            // Verify the supplied email against either the account owner or
+            // the guest email saved with the order.
+            $expectedEmail = $order->user?->email ?: $order->guest_email;
+            if (!$expectedEmail || strcasecmp(trim($expectedEmail), trim($request->email)) !== 0) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Email does not match order records'
@@ -656,11 +658,20 @@ class OrderController extends Controller
             // Get tracking info
             $trackingInfo = $this->getTrackingInfo($order);
             $timeline = $this->getTrackingTimelineForPublic($order);
-            
-            // Format address for delivery details
+
+            // Format the saved account address or the guest delivery address.
             $deliveryAddress = null;
             if ($order->address) {
                 $deliveryAddress = $this->formatAddress($order->address);
+            } elseif ($order->guest_address_line_1) {
+                $deliveryAddress = implode(', ', array_filter([
+                    $order->guest_address_line_1,
+                    $order->guest_address_line_2,
+                    $order->guest_city,
+                    $order->guest_state,
+                    $order->guest_country,
+                    $order->guest_postal_code,
+                ]));
             }
 
             return response()->json([
@@ -674,7 +685,7 @@ class OrderController extends Controller
                         'status_formatted' => $this->formatStatus($order->status),
                         'created_at' => $order->created_at->toDateTimeString(),
                         'total' => number_format($order->total, 2),
-                        'currency' => 'USD'
+                        'currency' => 'KES'
                     ],
                     'tracking_info' => [
                         'current_status' => $order->status,
@@ -690,7 +701,7 @@ class OrderController extends Controller
                         return [
                             'name' => $item->product->name,
                             'quantity' => $item->quantity,
-                            'price' => '$' . number_format($item->price * $item->quantity, 2)
+                            'price' => 'KSh ' . number_format($item->price * $item->quantity, 2)
                         ];
                     }),
                     'delivery_details' => $deliveryAddress ? [
