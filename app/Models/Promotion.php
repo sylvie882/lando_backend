@@ -64,6 +64,12 @@ class Promotion extends Model
         return 0;
     }
 
+    // Check whether a promotion can be applied to this order.
+    public function isApplicable($orderAmount = null)
+    {
+        return $this->isValid($orderAmount);
+    }
+
     // Check if promotion is valid
     public function isValid($orderAmount = null)
     {
