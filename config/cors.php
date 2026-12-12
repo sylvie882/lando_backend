@@ -63,6 +63,7 @@ return [
         'X-Requested-With',
         'Content-Type',
         'X-Token-Auth',
+        'X-Guest-Id',
         'Accept',
         'X-CSRF-TOKEN',
         'Origin',
