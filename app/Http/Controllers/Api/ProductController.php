@@ -119,6 +119,24 @@ class ProductController extends Controller
         return response()->json($products);
     }
 
+    /**
+     * Return active products with a real sale price for the homepage deals rail.
+     */
+    public function discounted(Request $request)
+    {
+        $perPage = min(max((int) $request->get('per_page', 20), 1), 100);
+
+        $products = Product::with(['category:id,name,slug', 'vendor:id,name'])
+            ->where('is_active', true)
+            ->where('stock_quantity', '>', 0)
+            ->whereNotNull('discounted_price')
+            ->whereColumn('discounted_price', '<', 'price')
+            ->orderByRaw('(price - discounted_price) / NULLIF(price, 0) DESC')
+            ->paginate($perPage);
+
+        return response()->json($products);
+    }
+
     public function getTopReview($id)
     {
         $review = Review::with('user')
