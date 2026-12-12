@@ -243,26 +243,40 @@ class OrderController extends Controller
             $tax = 0;
             
             
-            // Apply one promotion only. The 5% WELCOME5 offer is automatic
-            // for a customer's first order, whether they check out as a guest
-            // or while signed in. Contact details are checked across both modes.
+            // Apply only the best eligible promotion. First-time customers
+            // always receive at least the automatic 5% WELCOME5 offer, whether
+            // they check out as guests or with an account. A better entered
+            // promotion may replace it, but discounts are never stacked.
             $discount = 0;
             $promoCode = null;
             $isFirstOrder = $this->isFirstOrderForCustomer($request, $isGuest);
             $requestedPromoCode = strtoupper(trim((string) $request->input('promo_code', '')));
-            $effectivePromoCode = $requestedPromoCode !== ''
-                ? $requestedPromoCode
-                : ($isFirstOrder ? 'WELCOME5' : null);
+            $candidateCodes = array_values(array_unique(array_filter([
+                $requestedPromoCode !== '' ? $requestedPromoCode : null,
+                $isFirstOrder ? 'WELCOME5' : null,
+            ])));
 
-            if ($effectivePromoCode) {
-                $promotion = Promotion::where('code', $effectivePromoCode)->first();
-                $welcomeOfferAllowed = $effectivePromoCode !== 'WELCOME5' || $isFirstOrder;
-
-                if ($promotion && $welcomeOfferAllowed && $promotion->isApplicable($subtotal)) {
-                    $discount = $promotion->calculateDiscount($subtotal);
-                    $promotion->incrementUsage();
-                    $promoCode = $promotion->code;
+            $bestPromotion = null;
+            foreach ($candidateCodes as $candidateCode) {
+                if ($candidateCode === 'WELCOME5' && !$isFirstOrder) {
+                    continue;
                 }
+
+                $candidate = Promotion::where('code', $candidateCode)->first();
+                if (!$candidate || !$candidate->isApplicable($subtotal)) {
+                    continue;
+                }
+
+                $candidateDiscount = $candidate->calculateDiscount($subtotal);
+                if ($candidateDiscount > $discount) {
+                    $discount = $candidateDiscount;
+                    $bestPromotion = $candidate;
+                }
+            }
+
+            if ($bestPromotion) {
+                $bestPromotion->incrementUsage();
+                $promoCode = $bestPromotion->code;
             }
 
             $total = $subtotal + $shippingFee + $tax - $discount;
