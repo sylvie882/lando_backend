@@ -148,6 +148,39 @@ class OrderController extends Controller
         return Cart::where('session_id', $guestId)->whereNull('user_id')->first();
     }
 
+    /**
+     * A customer qualifies for the welcome offer only when no previous order
+     * exists for their account, email address, or phone number. This also
+     * prevents a guest from placing an order and then signing up to claim it
+     * again with the same contact details.
+     */
+    private function isFirstOrderForCustomer(Request $request, bool $isGuest): bool
+    {
+        $user = $request->user();
+        $email = strtolower(trim((string) ($isGuest ? $request->input('guest_email') : ($user->email ?? ''))));
+        $phone = trim((string) ($isGuest ? $request->input('guest_phone') : ($user->phone ?? '')));
+
+        return !Order::query()->where(function ($query) use ($user, $email, $phone) {
+            if ($user) {
+                $query->orWhere('user_id', $user->id);
+            }
+
+            if ($email !== '') {
+                $query->orWhereRaw('LOWER(guest_email) = ?', [$email])
+                    ->orWhereHas('user', function ($userQuery) use ($email) {
+                        $userQuery->whereRaw('LOWER(email) = ?', [$email]);
+                    });
+            }
+
+            if ($phone !== '') {
+                $query->orWhere('guest_phone', $phone)
+                    ->orWhereHas('user', function ($userQuery) use ($phone) {
+                        $userQuery->where('phone', $phone);
+                    });
+            }
+        })->exists();
+    }
+
     public function store(Request $request)
     {
         $isGuest = !$request->user();
@@ -210,15 +243,25 @@ class OrderController extends Controller
             $tax = 0;
             
             
-            // Apply promotion
+            // Apply one promotion only. The 5% WELCOME5 offer is automatic
+            // for a customer's first order, whether they check out as a guest
+            // or while signed in. Contact details are checked across both modes.
             $discount = 0;
             $promoCode = null;
-            if ($request->promo_code) {
-                $promotion = Promotion::where('code', $request->promo_code)->first();
-                if ($promotion && $promotion->isApplicable($subtotal)) {
+            $isFirstOrder = $this->isFirstOrderForCustomer($request, $isGuest);
+            $requestedPromoCode = strtoupper(trim((string) $request->input('promo_code', '')));
+            $effectivePromoCode = $requestedPromoCode !== ''
+                ? $requestedPromoCode
+                : ($isFirstOrder ? 'WELCOME5' : null);
+
+            if ($effectivePromoCode) {
+                $promotion = Promotion::where('code', $effectivePromoCode)->first();
+                $welcomeOfferAllowed = $effectivePromoCode !== 'WELCOME5' || $isFirstOrder;
+
+                if ($promotion && $welcomeOfferAllowed && $promotion->isApplicable($subtotal)) {
                     $discount = $promotion->calculateDiscount($subtotal);
                     $promotion->incrementUsage();
-                    $promoCode = $request->promo_code;
+                    $promoCode = $promotion->code;
                 }
             }
 
