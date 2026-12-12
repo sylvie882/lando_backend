@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\BackgroundRemovalService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,22 @@ use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
+    /**
+     * Store category images as transparent PNGs, using the same worker as product images.
+     */
+    private function storeBackgroundRemovedCategoryImage(\Illuminate\Http\UploadedFile $file): string
+    {
+        $png = app(BackgroundRemovalService::class)->remove(
+            file_get_contents($file->getPathname()),
+            $file->getClientOriginalName()
+        );
+
+        $path = 'categories/category-' . Str::uuid() . '-nobg.png';
+        Storage::disk('public')->put($path, $png);
+
+        return $path;
+    }
+
     // Public methods - no authentication required
     public function index()
     {
@@ -185,30 +202,11 @@ class CategoryController extends Controller
                 }
             }
             
-            // Handle image upload
+            // Remove the background from every category image before saving it.
             if ($request->hasFile('image')) {
-                \Log::info('Attempting to store image...');
-                
-                // Ensure the categories directory exists
-                if (!Storage::disk('public')->exists('categories')) {
-                    Storage::disk('public')->makeDirectory('categories');
-                }
-                
-                // Generate unique filename
-                $filename = time() . '_' . Str::random(10) . '.' . $request->file('image')->getClientOriginalExtension();
-                
-                // Store the image
-                $path = $request->file('image')->storeAs('categories', $filename, 'public');
-                
-                if ($path) {
-                    $data['image'] = $path;
-                    \Log::info('Image stored at:', ['path' => $data['image']]);
-                } else {
-                    \Log::error('Failed to store image');
-                    $data['image'] = null;
-                }
+                $data['image'] = $this->storeBackgroundRemovedCategoryImage($request->file('image'));
+                \Log::info('Background-removed category image stored', ['path' => $data['image']]);
             } else {
-                \Log::info('No image file found in request');
                 $data['image'] = null;
             }
 
@@ -339,47 +337,22 @@ class CategoryController extends Controller
                 }
                 $data['image'] = null;
             }
-            // Handle new image upload
+            // Process new category uploads with the same background-removal pipeline as products.
             elseif ($request->hasFile('image')) {
-                \Log::info('Uploading new image for category ' . $id);
-                
-                // Check if file is valid
                 if (!$request->file('image')->isValid()) {
-                    \Log::error('Invalid image file uploaded:', [
-                        'error' => $request->file('image')->getError(),
-                        'error_message' => $request->file('image')->getErrorMessage()
-                    ]);
                     return response()->json([
-                        'errors' => ['image' => ['The uploaded file is not valid. Error: ' . $request->file('image')->getErrorMessage()]]
+                        'errors' => ['image' => ['The uploaded file is not valid.']]
                     ], 422);
                 }
-                
-                // Delete old image if exists
+
+                $newImagePath = $this->storeBackgroundRemovedCategoryImage($request->file('image'));
+
                 if ($category->image && Storage::disk('public')->exists($category->image)) {
                     Storage::disk('public')->delete($category->image);
                 }
-                
-                // Ensure the categories directory exists
-                if (!Storage::disk('public')->exists('categories')) {
-                    Storage::disk('public')->makeDirectory('categories');
-                }
-                
-                // Store the image with a unique name
-                $fileName = time() . '_' . Str::random(10) . '.' . $request->file('image')->getClientOriginalExtension();
-                $path = $request->file('image')->storeAs('categories', $fileName, 'public');
-                
-                \Log::info('Image stored at path: ' . $path);
-                
-                // Verify storage
-                if (Storage::disk('public')->exists($path)) {
-                    $data['image'] = $path;
-                    \Log::info('Image successfully stored and verified. Size: ' . Storage::disk('public')->size($path) . ' bytes');
-                } else {
-                    \Log::error('Image was not stored successfully');
-                    return response()->json([
-                        'errors' => ['image' => ['Failed to store image']]
-                    ], 422);
-                }
+
+                $data['image'] = $newImagePath;
+                \Log::info('Background-removed category image updated', ['path' => $newImagePath]);
             }
             // If not removing image and not uploading new image, preserve existing image
             else {
