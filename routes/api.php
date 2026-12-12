@@ -159,9 +159,6 @@ Route::get('/api-status', function () {
 Route::post('/payments/mpesa/callback', [PaymentController::class, 'mpesaWebhook']);
 Route::post('/payments/paypal/webhook',  [PaymentController::class, 'paypalWebhook']);
 
-// Add route to test
-Route::get('/mpesa/query/{checkoutId}', [PaymentController::class, 'queryStatus']);
-
 
 
 // ===========================
@@ -183,6 +180,7 @@ Route::middleware('optional.auth')->group(function () {
     // that stays behind auth:sanctum below, guests use /track-order)
     Route::post('/checkout', [OrderController::class, 'store']);
     Route::post('/orders/{orderId}/pay', [PaymentController::class, 'processPayment']);
+    Route::get('/mpesa/query/{checkoutId}', [PaymentController::class, 'queryStatus']);
 });
 
 // ===========================
