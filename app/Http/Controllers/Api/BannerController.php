@@ -66,7 +66,14 @@ class BannerController extends Controller
         try {
             $limit = max(1, min((int) $request->get('limit', 12), 30));
             $banners = Banner::active()
-                ->where('type', 'interactive')
+                ->where(function ($query) {
+                    // Older banners may have been created before the type field
+                    // was reliably saved. Treat blank legacy types as interactive
+                    // homepage tiles so they remain visible and editable.
+                    $query->where('type', 'interactive')
+                        ->orWhereNull('type')
+                        ->orWhere('type', '');
+                })
                 ->orderBy('order', 'asc')
                 ->take($limit)
                 ->get();
