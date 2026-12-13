@@ -382,4 +382,72 @@ class UserController extends Controller
             ]
         ]);
     }
+
+    /**
+     * Permanently disable a customer account while preserving order and payment
+     * records required for accounting, delivery disputes and legal retention.
+     */
+    public function deleteAccount(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'password' => 'required|string',
+            'confirmation' => 'required|in:DELETE',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'message' => 'Confirm account deletion and provide your password.',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        /** @var User $user */
+        $user = $request->user();
+
+        if ($user->role !== 'customer') {
+            return response()->json([
+                'message' => 'Please contact Lando support to request deletion of this account type.',
+            ], 403);
+        }
+
+        if (!$user->password || !Hash::check($request->input('password'), $user->password)) {
+            return response()->json(['message' => 'The password you entered is incorrect.'], 422);
+        }
+
+        if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
+            Storage::disk('public')->delete($user->avatar);
+        }
+
+        // Remove account-only data. Order, payment and delivery records are
+        // deliberately retained for statutory/accounting and dispute purposes.
+        $user->cart()->delete();
+        $user->wishlist()->delete();
+        $user->productViews()->delete();
+        $user->notifications()->delete();
+        $user->reviews()->delete();
+        $user->tokens()->delete();
+
+        $user->forceFill([
+            'name' => 'Deleted account',
+            'email' => 'deleted-account-' . $user->id . '@deleted.lando.invalid',
+            'phone' => 'deleted-' . $user->id,
+            'password' => Hash::make(bin2hex(random_bytes(32))),
+            'avatar' => null,
+            'date_of_birth' => null,
+            'gender' => null,
+            'preferences' => null,
+            'google_id' => null,
+            'facebook_id' => null,
+            'loyalty_points' => 0,
+            'is_active' => false,
+        ])->save();
+
+        $user->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Your Lando account has been deleted. Order and payment records may be retained where required by law.',
+        ]);
+    }
+
 }
