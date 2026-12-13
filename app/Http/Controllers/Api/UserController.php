@@ -428,6 +428,9 @@ class UserController extends Controller
 
         $user->cart()->delete();
         $user->wishlist()->delete();
+        $user->addresses()->whereDoesntHave('orders')->delete();
+        $user->preferences()->delete();
+        $user->personalizedOffers()->delete();
         $user->productViews()->delete();
         $user->notifications()->delete();
         $user->reviews()->delete();
