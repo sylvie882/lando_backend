@@ -420,6 +420,9 @@ class UserController extends Controller
 
         // Remove account-only data. Order, payment and delivery records are
         // deliberately retained for statutory/accounting and dispute purposes.
+        // Stop recurring deliveries before closing the customer account.
+        $user->subscriptions()->where('status', 'active')->update(['status' => 'cancelled']);
+
         $user->cart()->delete();
         $user->wishlist()->delete();
         $user->productViews()->delete();
