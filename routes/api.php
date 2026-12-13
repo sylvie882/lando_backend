@@ -121,6 +121,7 @@ Route::get('/promotions', [PromotionController::class, 'index']);
 Route::post('/promotions/validate', [PromotionController::class, 'validateCode']);
 Route::get('/banners', [BannerController::class, 'index']);
 Route::get('/banners/homepage', [BannerController::class, 'getHomepageBanners']);
+Route::get('/banners/interactive', [BannerController::class, 'getInteractiveBanners']);
 Route::get('/store/branding', [StoreBrandingController::class, 'show']);
 Route::post('/banners/{id}/track-click', [BannerController::class, 'trackClick']);
 
