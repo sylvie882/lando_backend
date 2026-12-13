@@ -74,7 +74,7 @@ class BannerController extends Controller
             foreach ($banners as $banner) {
                 try {
                     $banner->incrementImpression();
-                } catch (\\Exception $e) {
+                } catch (\Exception $e) {
                     Log::warning('Could not track interactive banner impression: ' . $e->getMessage());
                 }
             }
@@ -83,7 +83,7 @@ class BannerController extends Controller
                 'success' => true,
                 'data' => $banners,
             ]);
-        } catch (\\Exception $e) {
+        } catch (\Exception $e) {
             Log::error('Failed to fetch interactive banners: ' . $e->getMessage());
             return response()->json([
                 'success' => false,
