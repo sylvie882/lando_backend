@@ -119,7 +119,7 @@ Route::get('/reviews', [ReviewController::class, 'index']);
 Route::get('/promotions', [PromotionController::class, 'index']);
 Route::post('/promotions/validate', [PromotionController::class, 'validateCode']);
 Route::get('/banners', [BannerController::class, 'index']);
-Route::get('/banners/homepage', [BannerController::class, 'getHomepageBanners']);
+Route::get('/banners/homepage', [BannerController::class, 'getHomepageBanners']);\nRoute::get('/store/branding', [StoreBrandingController::class, 'show']);
 Route::post('/banners/{id}/track-click', [BannerController::class, 'trackClick']);
 
 // Add this line next to your existing banner routes
@@ -293,7 +293,7 @@ Route::prefix('delivery-staff')->group(function () {
 // ===========================
 Route::prefix('admin')->middleware(['auth:sanctum'])->group(function () {
 
-    // Dashboard & System
+    // Store branding\n    Route::post('/store/logo', [StoreBrandingController::class, 'upload']);\n    Route::delete('/store/logo', [StoreBrandingController::class, 'destroy']);\n\n    // Dashboard & System
     Route::get('/dashboard', [AdminController::class, 'dashboardStats']);
     Route::get('/system-info', [AdminController::class, 'systemInfo']);
     Route::post('/clear-cache', [AdminController::class, 'clearCache']);
