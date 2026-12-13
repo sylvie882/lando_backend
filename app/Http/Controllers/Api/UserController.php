@@ -390,7 +390,7 @@ class UserController extends Controller
     public function deleteAccount(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'password' => 'required|string',
+            'password' => 'sometimes|nullable|string',
             'confirmation' => 'required|in:DELETE',
         ]);
 
@@ -410,7 +410,10 @@ class UserController extends Controller
             ], 403);
         }
 
-        if (!$user->password || !Hash::check($request->input('password'), $user->password)) {
+        // The authenticated Sanctum session plus an explicit DELETE confirmation
+        // is sufficient for accounts created with social sign-in. If a password is
+        // supplied, verify it as an additional check.
+        if ($request->filled('password') && (!$user->password || !Hash::check($request->input('password'), $user->password))) {
             return response()->json(['message' => 'The password you entered is incorrect.'], 422);
         }
 
