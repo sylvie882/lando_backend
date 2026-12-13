@@ -59,6 +59,40 @@ class BannerController extends Controller
     }
 
     /**
+     * Public: Get active interactive homepage tiles.
+     */
+    public function getInteractiveBanners(Request $request)
+    {
+        try {
+            $limit = max(1, min((int) $request->get('limit', 12), 30));
+            $banners = Banner::active()
+                ->where('type', 'interactive')
+                ->orderBy('order', 'asc')
+                ->take($limit)
+                ->get();
+
+            foreach ($banners as $banner) {
+                try {
+                    $banner->incrementImpression();
+                } catch (\\Exception $e) {
+                    Log::warning('Could not track interactive banner impression: ' . $e->getMessage());
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => $banners,
+            ]);
+        } catch (\\Exception $e) {
+            Log::error('Failed to fetch interactive banners: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch interactive banners',
+            ], 500);
+        }
+    }
+
+    /**
      * Get homepage banners - FIXED: Now returns ALL active homepage banners
      */
     public function getHomepageBanners(Request $request)
