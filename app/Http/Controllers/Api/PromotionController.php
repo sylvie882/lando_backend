@@ -13,7 +13,9 @@ class PromotionController extends Controller
     // Public: Get active promotions
     public function index(Request $request)
     {
+        // Only explicitly public promotions are exposed to storefront clients.
         $query = Promotion::where('is_active', true)
+            ->where('is_public', true)
             ->where('valid_from', '<=', now())
             ->where('valid_until', '>=', now());
 
@@ -159,6 +161,7 @@ class PromotionController extends Controller
             'valid_from' => 'required|date',
             'valid_until' => 'required|date|after:valid_from',
             'is_active' => 'boolean',
+            'is_public' => 'sometimes|boolean',
             'applicable_categories' => 'nullable|array',
             'applicable_products' => 'nullable|array',
         ]);
@@ -179,6 +182,8 @@ class PromotionController extends Controller
             'valid_from' => $request->valid_from,
             'valid_until' => $request->valid_until,
             'is_active' => $request->is_active ?? true,
+            // Private by default; admins must explicitly publish a promotion.
+            'is_public' => $request->boolean('is_public', false),
             'used_count' => 0,
         ];
 
@@ -233,7 +238,7 @@ class PromotionController extends Controller
         $fields = [
             'code', 'name', 'description', 'type', 'discount_value',
             'minimum_order_amount', 'max_discount_amount', 'usage_limit',
-            'valid_from', 'valid_until', 'is_active'
+            'valid_from', 'valid_until', 'is_active', 'is_public'
         ];
 
         foreach ($fields as $field) {
@@ -341,6 +346,7 @@ class PromotionController extends Controller
             'start_date' => $promotion->valid_from->toISOString(), // For frontend
             'end_date' => $promotion->valid_until->toISOString(), // For frontend
             'is_active' => (bool) $promotion->is_active,
+            'is_public' => (bool) $promotion->is_public,
             'used_count' => $promotion->used_count,
             'created_at' => $promotion->created_at->toISOString(),
             'updated_at' => $promotion->updated_at->toISOString(),
