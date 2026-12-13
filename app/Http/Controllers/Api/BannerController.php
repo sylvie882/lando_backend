@@ -313,7 +313,7 @@ public function trackImpression($id)
             'is_active' => 'required|boolean',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
-            'type' => 'required|in:homepage,category,promotional,sidebar',
+            'type' => 'required|in:homepage,category,promotional,sidebar,interactive',
             'category_slug' => 'nullable|string|max:100',
         ], [
             'image.required' => 'The banner image is required.',
