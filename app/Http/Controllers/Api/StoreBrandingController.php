@@ -10,12 +10,14 @@ class StoreBrandingController extends Controller
 {
     public function show()
     {
-        $path = 'store/logo';
+        $path = null;
+        foreach (['png', 'jpg', 'jpeg', 'webp'] as $extension) {
+            $candidate = 'store/logo.' . $extension;
+            if (Storage::disk('public')->exists($candidate)) { $path = $candidate; break; }
+        }
         return response()->json([
             'success' => true,
-            'logo_url' => Storage::disk('public')->exists($path)
-                ? Storage::disk('public')->url($path) . '?v=' . Storage::disk('public')->lastModified($path)
-                : null,
+            'logo_url' => $path ? Storage::disk('public')->url($path) . '?v=' . Storage::disk('public')->lastModified($path) : null,
         ]);
     }
 
@@ -26,14 +28,14 @@ class StoreBrandingController extends Controller
         }
 
         $request->validate([
-            'logo' => 'required|image|mimes:png,jpg,jpeg,webp,svg|max:5120',
+            'logo' => 'required|image|mimes:png,jpg,jpeg,webp|max:5120',
         ]);
 
         $file = $request->file('logo');
         $extension = strtolower($file->getClientOriginalExtension());
         $path = 'store/logo.' . $extension;
 
-        foreach (['png', 'jpg', 'jpeg', 'webp', 'svg'] as $oldExtension) {
+        foreach (['png', 'jpg', 'jpeg', 'webp'] as $oldExtension) {
             Storage::disk('public')->delete('store/logo.' . $oldExtension);
         }
 
@@ -52,7 +54,7 @@ class StoreBrandingController extends Controller
             return response()->json(['message' => 'Admin access required.'], 403);
         }
 
-        foreach (['png', 'jpg', 'jpeg', 'webp', 'svg'] as $extension) {
+        foreach (['png', 'jpg', 'jpeg', 'webp'] as $extension) {
             Storage::disk('public')->delete('store/logo.' . $extension);
         }
 
