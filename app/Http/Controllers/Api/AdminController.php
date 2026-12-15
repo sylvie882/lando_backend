@@ -246,7 +246,7 @@ class AdminController extends Controller
                     'email' => $user->email,
                     'phone' => $user->phone,
                     'role' => $user->role,
-                    'admin_permissions' => $user->admin_permissions,
+                    'admin_permissions' => $user->admin_permissions,\n                    'admin_store_ids' => $user->admin_store_ids,
                     'is_active' => $user->is_active,
                     'email_verified_at' => $user->email_verified_at,
                     'last_login_at' => $user->last_login_at,
@@ -311,7 +311,7 @@ class AdminController extends Controller
                 'phone' => $cleanPhone,
                 'password' => Hash::make($request->password),
                 'role' => $request->role,
-                'admin_permissions' => $request->input('admin_permissions'),
+                'admin_permissions' => $request->input('admin_permissions'),\n                'admin_store_ids' => $request->input('admin_store_ids'),
                 'is_active' => $request->boolean('is_active', true),
                 'email_verified_at' => now() // Admin-created users are automatically verified
             ]);
@@ -372,7 +372,7 @@ class AdminController extends Controller
         }
 
         try {
-            $data = $request->only(['name', 'email', 'role', 'is_active', 'admin_permissions']);
+            $data = $request->only(['name', 'email', 'role', 'is_active', 'admin_permissions', 'admin_store_ids']);
             
             if ($request->filled('phone')) {
                 $data['phone'] = preg_replace('/[^0-9]/', '', $request->phone);

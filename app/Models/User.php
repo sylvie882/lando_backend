@@ -39,7 +39,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
         'preferences' => 'array',
-        'admin_permissions' => 'array',
+        'admin_permissions' => 'array',\n        'admin_store_ids' => 'array',
         'date_of_birth' => 'date',
     ];
 
