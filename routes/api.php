@@ -405,6 +405,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin.access', 'admin.permi
     Route::post('/suppliers', [\App\Http\Controllers\Api\SupermarketController::class, 'saveSupplier']);
     Route::put('/suppliers/{id}', [\App\Http\Controllers\Api\SupermarketController::class, 'saveSupplier']);
     Route::get('/purchases', [\App\Http\Controllers\Api\SupermarketController::class, 'purchases']);
+    Route::get('/purchases/{id}', [\App\Http\Controllers\Api\SupermarketController::class, 'purchaseDetails']);
     Route::post('/purchases', [\App\Http\Controllers\Api\SupermarketController::class, 'createPurchase']);
     Route::post('/purchases/{id}/receive', [\App\Http\Controllers\Api\SupermarketController::class, 'receivePurchase']);
     Route::post('/purchases/{id}/payments', [\App\Http\Controllers\Api\SupermarketController::class, 'paySupplier']);
