@@ -30,7 +30,7 @@ class AdminController extends Controller
      */
     protected function isAdmin($user)
     {
-        return $user && $user->role === 'admin';
+        return $user && $user->isAdminPanelUser();
     }
 
     /**
@@ -39,7 +39,7 @@ class AdminController extends Controller
     public function dashboardStats(Request $request)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json([
                 'message' => 'Unauthorized. Admin access required.',
                 'authenticated' => $request->user() ? true : false,
