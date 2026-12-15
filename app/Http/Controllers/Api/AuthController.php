@@ -275,7 +275,7 @@ class AuthController extends Controller
         }
 
         // Check if user is admin
-        if ($user->role !== 'admin') {
+        if (!$user->isAdminPanelUser()) {
             \Log::warning('Admin login failed: Not an admin', [
                 'user_id' => $user->id,
                 'email' => $user->email,
@@ -304,8 +304,9 @@ class AuthController extends Controller
             'email' => $user->email
         ]);
 
-        // Create admin token with full permissions
-        $abilities = ['*']; // Full admin access
+        // Token abilities do not replace server-side module permission checks.
+        $abilities = ['admin'];
+        $modulePermissions = $user->hasAdminPermission('dashboard.view') ? ($user->admin_permissions ?? ($user->role === 'admin' ? ['dashboard.view','pos.access','transactions.view','products.manage','inventory.manage','sales.view','customers.manage','purchases.manage','suppliers.manage','expenses.manage','banking.view','reports.view','staff.manage','marketing.manage','reviews.manage','support.manage','deliveries.manage','finance.view','settings.manage'] : [])) : ($user->admin_permissions ?? []);
         $token = $user->createToken('admin_token', $abilities)->plainTextToken;
 
         // Update last login time
@@ -319,12 +320,13 @@ class AuthController extends Controller
                 'email' => $user->email,
                 'role' => $user->role,
                 'is_admin' => true,
+                'admin_permissions' => $modulePermissions,
                 'avatar' => $user->avatar,
                 'last_login_at' => $user->last_login_at
             ],
             'token' => $token,
             'token_type' => 'Bearer',
-            'permissions' => $abilities,
+            'permissions' => $modulePermissions,
             'redirect_to' => '/admin/dashboard'
         ]);
     }
