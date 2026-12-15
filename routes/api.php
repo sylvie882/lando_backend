@@ -294,7 +294,7 @@ Route::prefix('delivery-staff')->group(function () {
 // ===========================
 // ADMIN ROUTES
 // ===========================
-Route::prefix('admin')->middleware(['auth:sanctum'])->group(function () {
+Route::prefix('admin')->middleware(['auth:sanctum', 'admin.access', 'admin.permission'])->group(function () {
 
     // Store branding
     Route::post('/store/logo', [StoreBrandingController::class, 'upload']);
