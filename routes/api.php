@@ -385,4 +385,29 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin.access', 'admin.permi
     // Add those methods to PaymentController, or comment these out until ready.
     // Route::get('/payments', [PaymentController::class, 'adminIndex']);
     // Route::post('/payments/{paymentId}/refund', [PaymentController::class, 'refund']);
+
+    // Lando supermarket operations
+    Route::get('/stores', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'stores']);
+    Route::post('/stores', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'saveStore']);
+    Route::put('/stores/{id}', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'saveStore']);
+    Route::get('/supermarket/dashboard', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'dashboard']);
+    Route::get('/inventory', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'inventory']);
+    Route::post('/inventory/adjust', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'adjustStock']);
+    Route::get('/suppliers', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'suppliers']);
+    Route::post('/suppliers', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'saveSupplier']);
+    Route::put('/suppliers/{id}', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'saveSupplier']);
+    Route::get('/purchases', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'purchases']);
+    Route::post('/purchases', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'createPurchase']);
+    Route::post('/purchases/{id}/receive', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'receivePurchase']);
+    Route::get('/pos/sales', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'sales']);
+    Route::post('/pos/checkout', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'checkout']);
+    Route::post('/sales/{id}/returns', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'returnSale']);
+    Route::get('/expenses', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'expenses']);
+    Route::post('/expenses', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'createExpense']);
+    Route::get('/banking/accounts', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'bankAccounts']);
+    Route::post('/banking/accounts', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'createBankAccount']);
+    Route::get('/banking/transactions', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'bankTransactions']);
+    Route::post('/banking/transactions', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'createBankTransaction']);
+    Route::get('/reports', [\\App\\Http\\Controllers\\Api\\SupermarketController::class, 'reports']);
+
 });
