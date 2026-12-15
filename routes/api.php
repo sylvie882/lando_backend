@@ -11,7 +11,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Admin\DeliveryController;
-use App\Http\Controllers\Admin\DeliveryStaffController;
+use App\Http\Controllers\Api\DeliveryStaffController;
 use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ReviewController;
