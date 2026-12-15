@@ -201,6 +201,12 @@ class AdminController extends Controller
     /**
      * Get all users with pagination
      */
+    public function getCustomers(Request $request)
+    {
+        $request->merge(['role' => 'customer']);
+        return $this->getUsers($request);
+    }
+
     public function getUsers(Request $request)
     {
         // Check if user is admin

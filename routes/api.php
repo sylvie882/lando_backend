@@ -308,6 +308,8 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin.access', 'admin.permi
 
     // User Management
     Route::get('/users', [AdminController::class, 'getUsers']);
+    Route::get('/customers', [AdminController::class, 'getCustomers']);
+    Route::put('/customers/{id}', [AdminController::class, 'updateUser']);
     Route::post('/users', [AdminController::class, 'createUser']);
     Route::put('/users/{id}', [AdminController::class, 'updateUser']);
     Route::delete('/users/{id}', [AdminController::class, 'deleteUser']);
