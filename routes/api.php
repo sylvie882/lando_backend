@@ -399,6 +399,13 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin.access', 'admin.permi
     Route::get('/purchases', [\App\Http\Controllers\Api\SupermarketController::class, 'purchases']);
     Route::post('/purchases', [\App\Http\Controllers\Api\SupermarketController::class, 'createPurchase']);
     Route::post('/purchases/{id}/receive', [\App\Http\Controllers\Api\SupermarketController::class, 'receivePurchase']);
+    Route::post('/purchases/{id}/payments', [\App\Http\Controllers\Api\SupermarketController::class, 'paySupplier']);
+    Route::post('/sales/{id}/payments', [\App\Http\Controllers\Api\SupermarketController::class, 'collectCredit']);
+    Route::get('/credit/customers', [\App\Http\Controllers\Api\SupermarketController::class, 'creditCustomers']);
+    Route::get('/cash-session', [\App\Http\Controllers\Api\SupermarketController::class, 'currentCashSession']);
+    Route::post('/cash-session', [\App\Http\Controllers\Api\SupermarketController::class, 'openCashSession']);
+    Route::post('/cash-session/{id}/close', [\App\Http\Controllers\Api\SupermarketController::class, 'closeCashSession']);
+    Route::post('/banking/transactions/{id}/reconcile', [\App\Http\Controllers\Api\SupermarketController::class, 'reconcileBankTransaction']);
     Route::get('/pos/sales', [\App\Http\Controllers\Api\SupermarketController::class, 'sales']);
     Route::get('/transactions', [\App\Http\Controllers\Api\SupermarketController::class, 'sales']);
     Route::post('/pos/checkout', [\App\Http\Controllers\Api\SupermarketController::class, 'checkout']);
