@@ -402,6 +402,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin.access', 'admin.permi
     Route::post('/purchases/{id}/payments', [\App\Http\Controllers\Api\SupermarketController::class, 'paySupplier']);
     Route::post('/sales/{id}/payments', [\App\Http\Controllers\Api\SupermarketController::class, 'collectCredit']);
     Route::get('/credit/invoices', [\App\Http\Controllers\Api\SupermarketController::class, 'creditInvoices']);
+    Route::post('/credit/invoices/{id}/payments', [\App\Http\Controllers\Api\SupermarketController::class, 'collectCredit']);
     Route::get('/credit/customers', [\App\Http\Controllers\Api\SupermarketController::class, 'creditCustomers']);
     Route::get('/cash-session', [\App\Http\Controllers\Api\SupermarketController::class, 'currentCashSession']);
     Route::post('/cash-session', [\App\Http\Controllers\Api\SupermarketController::class, 'openCashSession']);
