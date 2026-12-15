@@ -28,6 +28,30 @@ use Illuminate\Support\Facades\Cache;
 
 class ProductController extends Controller
 {
+    private function syncSupermarketInventory(Product $product, ?int $mainStoreStock = null): void
+    {
+        $attributes = $product->attributes ?? [];
+        $cost = (float) (is_array($attributes) ? ($attributes['cost_price'] ?? 0) : 0);
+        foreach (DB::table('lando_stores')->where('is_active', true)->get() as $store) {
+            $existing = DB::table('lando_store_inventory')
+                ->where('store_id', $store->id)->where('product_id', $product->id)->first();
+            if ($existing) {
+                $updates = ['min_stock_quantity' => $product->min_stock_threshold ?? 10, 'updated_at' => now()];
+                if ($cost > 0 && (float) $existing->average_cost <= 0) $updates['average_cost'] = $cost;
+                if ((int) $store->id === 1 && $mainStoreStock !== null) $updates['stock_quantity'] = $mainStoreStock;
+                DB::table('lando_store_inventory')->where('id', $existing->id)->update($updates);
+            } else {
+                DB::table('lando_store_inventory')->insert([
+                    'store_id' => $store->id, 'product_id' => $product->id,
+                    'stock_quantity' => ((int) $store->id === 1 ? ($mainStoreStock ?? 0) : 0),
+                    'min_stock_quantity' => $product->min_stock_threshold ?? 10,
+                    'average_cost' => $cost, 'created_at' => now(), 'updated_at' => now(),
+                ]);
+            }
+        }
+    }
+
+
     private $imageManager;
 
     /**
@@ -579,6 +603,7 @@ class ProductController extends Controller
             ]));
             
             $product = Product::create($data);
+            $this->syncSupermarketInventory($product, (int) $product->stock_quantity);
             
             // Log inventory
             $product->inventoryLogs()->create([
@@ -736,6 +761,9 @@ class ProductController extends Controller
         try {
             \Log::info('Updating product', ['product_id' => $product->id]);
             $product->update($data);
+            if ($request->has('stock_quantity') || $request->has('attributes') || $request->has('min_stock_threshold')) {
+                $this->syncSupermarketInventory($product->fresh(), $request->has('stock_quantity') ? (int) $product->stock_quantity : null);
+            }
 
             return response()->json([
                 'message' => 'Product updated successfully',
@@ -957,7 +985,8 @@ class ProductController extends Controller
         
         // Insert products
         foreach ($products as $productData) {
-            Product::create($productData);
+            $created = Product::create($productData);
+            $this->syncSupermarketInventory($created, (int) $created->stock_quantity);
         }
         
         return response()->json([
