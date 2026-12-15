@@ -209,10 +209,10 @@ class AdminController extends Controller
         }
 
         $perPage = $request->get('per_page', 15);
-        if (!$request->user()->isAdmin() && $request->user()->role !== 'superadmin') {
-            $queryRoleScope = ['staff', 'delivery_staff'];
-        } else {
+        if ($request->user()->role === 'superadmin' || $request->user()->role === 'super_admin') {
             $queryRoleScope = null;
+        } else {
+            $queryRoleScope = ['staff', 'delivery_staff'];
         }
         $search = $request->get('search', '');
         $role = $request->get('role', '');
