@@ -27,7 +27,8 @@ class User extends Authenticatable
         'google_id',
         'facebook_id',
         'is_active',
-        'admin_permissions'
+        'admin_permissions',
+        'admin_store_ids'
     ];
 
     protected $hidden = [
@@ -39,7 +40,8 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
         'preferences' => 'array',
-        'admin_permissions' => 'array',\n        'admin_store_ids' => 'array',
+        'admin_permissions' => 'array',
+        'admin_store_ids' => 'array',
         'date_of_birth' => 'date',
     ];
 

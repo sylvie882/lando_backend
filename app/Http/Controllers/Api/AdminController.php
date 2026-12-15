@@ -246,7 +246,8 @@ class AdminController extends Controller
                     'email' => $user->email,
                     'phone' => $user->phone,
                     'role' => $user->role,
-                    'admin_permissions' => $user->admin_permissions,\n                    'admin_store_ids' => $user->admin_store_ids,
+                    'admin_permissions' => $user->admin_permissions,
+                    'admin_store_ids' => $user->admin_store_ids,\n                    'admin_store_ids' => $user->admin_store_ids,
                     'is_active' => $user->is_active,
                     'email_verified_at' => $user->email_verified_at,
                     'last_login_at' => $user->last_login_at,
@@ -293,6 +294,8 @@ class AdminController extends Controller
             'role' => 'required|in:' . $allowedRoles,
             'admin_permissions' => 'nullable|array',
             'admin_permissions.*' => 'string',
+            'admin_store_ids' => 'nullable|array',
+            'admin_store_ids.*' => 'integer|exists:lando_stores,id',
             'is_active' => 'boolean'
         ], [
             'password.regex' => 'Password must contain at least one uppercase letter, one lowercase letter, one number and one special character.',
@@ -311,7 +314,8 @@ class AdminController extends Controller
                 'phone' => $cleanPhone,
                 'password' => Hash::make($request->password),
                 'role' => $request->role,
-                'admin_permissions' => $request->input('admin_permissions'),\n                'admin_store_ids' => $request->input('admin_store_ids'),
+                'admin_permissions' => $request->input('admin_permissions'),
+                'admin_store_ids' => $request->input('admin_store_ids'),\n                'admin_store_ids' => $request->input('admin_store_ids'),
                 'is_active' => $request->boolean('is_active', true),
                 'email_verified_at' => now() // Admin-created users are automatically verified
             ]);
@@ -364,6 +368,8 @@ class AdminController extends Controller
             'role' => 'sometimes|in:' . $allowedRoles,
             'admin_permissions' => 'sometimes|nullable|array',
             'admin_permissions.*' => 'string',
+            'admin_store_ids' => 'sometimes|nullable|array',
+            'admin_store_ids.*' => 'integer|exists:lando_stores,id',
             'is_active' => 'sometimes|boolean'
         ]);
 
