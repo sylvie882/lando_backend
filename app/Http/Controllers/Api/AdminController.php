@@ -209,8 +209,12 @@ class AdminController extends Controller
         }
 
         $perPage = $request->get('per_page', 15);
-        if ($request->user()->role === 'superadmin' || $request->user()->role === 'super_admin') {
+        if (in_array($request->user()->role, ['superadmin', 'super_admin'], true)) {
             $queryRoleScope = null;
+        } elseif ($request->user()->role === 'admin') {
+            $queryRoleScope = ['staff', 'delivery_staff', 'customer'];
+        } elseif ($request->user()->hasAdminPermission('customers.manage')) {
+            $queryRoleScope = ['customer'];
         } else {
             $queryRoleScope = ['staff', 'delivery_staff'];
         }
