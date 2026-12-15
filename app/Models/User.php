@@ -26,7 +26,8 @@ class User extends Authenticatable
         'loyalty_points',
         'google_id',
         'facebook_id',
-        'is_active'
+        'is_active',
+        'admin_permissions'
     ];
 
     protected $hidden = [
@@ -38,6 +39,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
         'preferences' => 'array',
+        'admin_permissions' => 'array',
         'date_of_birth' => 'date',
     ];
 
@@ -107,7 +109,20 @@ class User extends Authenticatable
 
     public function isAdmin()
     {
-        return $this->role === 'admin' || $this->role === 'super_admin';
+        return in_array($this->role, ['admin', 'superadmin', 'super_admin'], true);
+    }
+
+    public function isAdminPanelUser(): bool
+    {
+        return in_array($this->role, ['admin', 'superadmin', 'super_admin', 'staff'], true);
+    }
+
+    public function hasAdminPermission(string $permission): bool
+    {
+        if (in_array($this->role, ['superadmin', 'super_admin'], true)) return true;
+        if (!$this->isAdminPanelUser()) return false;
+        if ($this->role === 'admin' && $this->admin_permissions === null) return true;
+        return in_array($permission, $this->admin_permissions ?? [], true);
     }
 
     // ADD THIS METHOD - This makes is_admin available in API responses
