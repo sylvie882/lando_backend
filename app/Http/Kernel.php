@@ -65,7 +65,7 @@ class Kernel extends HttpKernel
         // NEW: resolves a Sanctum user if a bearer token is present, but
         // never blocks the request when it's a guest (no token).
         'optional.auth'    => \App\Http\Middleware\OptionalSanctumAuth::class,
-        'admin.access'     => \\App\\Http\\Middleware\\AdminAccessMiddleware::class,
-        'admin.permission' => \\App\\Http\\Middleware\\AdminPermissionMiddleware::class,
+        'admin.access'     => \App\Http\Middleware\AdminAccessMiddleware::class,
+        'admin.permission' => \App\Http\Middleware\AdminPermissionMiddleware::class,
     ];
 }
