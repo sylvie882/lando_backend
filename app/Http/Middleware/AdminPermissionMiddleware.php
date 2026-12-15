@@ -32,6 +32,9 @@ class AdminPermissionMiddleware
     {
         $user = $request->user();
         $permission = $this->permissionFor($request);
+        if ($permission === 'staff.manage' && !in_array($user?->role, ['admin', 'superadmin', 'super_admin'], true)) {
+            return response()->json(['success' => false, 'message' => 'Only admins can manage staff accounts.'], 403);
+        }
         if (!$user || !$user->hasAdminPermission($permission)) {
             return response()->json([
                 'success' => false,
