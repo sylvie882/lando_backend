@@ -452,7 +452,7 @@ class ProductController extends Controller
 
         // Check if user is admin or vendor
         $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isVendor()) {
+        if (!$user->isAdmin() && !$user->isVendor() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -831,7 +831,7 @@ class ProductController extends Controller
         }
 
         $user = Auth::user();
-        if (!$user->isAdmin()) {
+        if (!$user->isAdmin() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -918,7 +918,7 @@ class ProductController extends Controller
 
         // Check if user is admin or vendor
         $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isVendor()) {
+        if (!$user->isAdmin() && !$user->isVendor() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -1005,7 +1005,7 @@ class ProductController extends Controller
 
         // Check if user is admin
         $user = Auth::user();
-        if (!$user->isAdmin()) {
+        if (!$user->isAdmin() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -1246,7 +1246,7 @@ class ProductController extends Controller
         }
 
         $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isVendor()) {
+        if (!$user->isAdmin() && !$user->isVendor() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -1296,7 +1296,7 @@ class ProductController extends Controller
         }
 
         $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isVendor()) {
+        if (!$user->isAdmin() && !$user->isVendor() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 

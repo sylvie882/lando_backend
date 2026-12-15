@@ -55,7 +55,7 @@ class CategoryController extends Controller
 
         // Manually check authorization using isAdmin() method
         $user = Auth::user();
-        if (!$user->isAdmin()) {
+        if (!$user->isAdmin() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -128,7 +128,7 @@ class CategoryController extends Controller
 
         // Manually check authorization using isAdmin() method
         $user = Auth::user();
-        if (!$user->isAdmin()) {
+        if (!$user->isAdmin() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -150,7 +150,7 @@ class CategoryController extends Controller
 
         // Manually check authorization using isAdmin() method
         $user = Auth::user();
-        if (!$user->isAdmin()) {
+        if (!$user->isAdmin() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -260,7 +260,7 @@ class CategoryController extends Controller
 
         // Manually check authorization using isAdmin() method
         $user = Auth::user();
-        if (!$user->isAdmin()) {
+        if (!$user->isAdmin() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
@@ -397,7 +397,7 @@ class CategoryController extends Controller
 
         // Manually check authorization using isAdmin() method
         $user = Auth::user();
-        if (!$user->isAdmin()) {
+        if (!$user->isAdmin() && !$user->hasAdminPermission('products.manage')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
