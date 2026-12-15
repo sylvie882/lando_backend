@@ -9,6 +9,7 @@ use App\Services\MpesaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class PaymentController extends Controller
 {
@@ -148,6 +149,21 @@ class PaymentController extends Controller
         Log::info('M-Pesa Webhook Received', $data);
 
         if (isset($data['Body']['stkCallback'])) {
+            $callback = $data['Body']['stkCallback'];
+            $checkoutId = $callback['CheckoutRequestID'] ?? null;
+            $posRequest = $checkoutId ? DB::table('lando_pos_payment_requests')->where('checkout_request_id', $checkoutId)->first() : null;
+            if ($posRequest) {
+                if ((int)($callback['ResultCode'] ?? -1) === 0) {
+                    $metadata = $callback['CallbackMetadata']['Item'] ?? [];
+                    $receipt = null;
+                    foreach ($metadata as $item) if (($item['Name'] ?? '') === 'MpesaReceiptNumber') $receipt = $item['Value'] ?? null;
+                    DB::table('lando_pos_payment_requests')->where('id',$posRequest->id)->update(['status'=>'completed','mpesa_receipt'=>$receipt,'result_description'=>$callback['ResultDesc'] ?? 'Payment completed','updated_at'=>now()]);
+                } else {
+                    DB::table('lando_pos_payment_requests')->where('id',$posRequest->id)->update(['status'=>'failed','result_description'=>$callback['ResultDesc'] ?? 'Payment cancelled or failed','updated_at'=>now()]);
+                }
+                return response()->json(['ResultCode'=>0,'ResultDesc'=>'Accepted']);
+            }
+
             $callback = $data['Body']['stkCallback'];
             $resultCode = $callback['ResultCode'] ?? null;
             $checkoutRequestId = $callback['CheckoutRequestID'] ?? null;

@@ -422,6 +422,8 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin.access', 'admin.permi
     Route::get('/transactions', [\App\Http\Controllers\Api\SupermarketController::class, 'sales']);
     Route::get('/transactions/{id}', [\App\Http\Controllers\Api\SupermarketController::class, 'saleDetails']);
     Route::post('/transactions/{id}/returns', [\App\Http\Controllers\Api\SupermarketController::class, 'returnSale']);
+    Route::post('/pos/mpesa', [\App\Http\Controllers\Api\SupermarketController::class, 'initiatePosMpesa']);
+    Route::get('/pos/mpesa/{id}', [\App\Http\Controllers\Api\SupermarketController::class, 'posMpesaStatus']);
     Route::post('/pos/checkout', [\App\Http\Controllers\Api\SupermarketController::class, 'checkout']);
     Route::post('/sales/{id}/returns', [\App\Http\Controllers\Api\SupermarketController::class, 'returnSale']);
     Route::get('/expenses', [\App\Http\Controllers\Api\SupermarketController::class, 'expenses']);
