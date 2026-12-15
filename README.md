@@ -57,3 +57,30 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Lando supermarket operations
+
+The admin panel includes store-scoped supermarket workflows: POS checkout and receipts, cashier till sessions, stock balances and movements, purchase orders and receiving, suppliers and supplier payments, customer credit invoices and collections, returns/refunds, expenses, bank/cash/M-Pesa account ledgers, reconciliation, and store/date sales reporting.
+
+### Roles and access
+- `superadmin`: unrestricted access, can create admins and staff, assign permissions and store access.
+- `admin`: manages supermarket operations and staff but cannot grant superadmin access.
+- `staff`: only the modules and stores assigned by an admin. Permissions are checked by the API, not only by the menu.
+
+### First setup after pulling
+Run the migrations before opening the new supermarket modules:
+
+```bash
+composer install --no-interaction --prefer-dist --optimize-autoloader
+php artisan migrate --force
+php artisan optimize:clear
+php artisan lando:make-superadmin existing-admin@example.com
+```
+
+Replace the email with the existing account that should become the first superadmin. The migration creates a default **Main Store** and initializes its product stock balances from existing product quantities. New products are added to each active store's inventory; new stores start with zero stock for existing products.
+
+### Operating notes
+- Cash sales require an open cashier till session. Cashiers record the opening float and close the till against the counted cash.
+- M-Pesa and card POS tenders currently record the payment method and transaction reference entered by the cashier. They do not initiate an STK push or card-terminal authorization.
+- Product purchase cost and received purchase costs feed weighted-average inventory cost and profit reporting. Profit is labelled as unavailable until cost data is present.
+- Store inventory is tracked separately per store. Product catalog pricing and product identity remain shared.
