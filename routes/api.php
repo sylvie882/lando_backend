@@ -395,6 +395,12 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin.access', 'admin.permi
     Route::get('/supermarket/dashboard', [\App\Http\Controllers\Api\SupermarketController::class, 'dashboard']);
     Route::get('/inventory', [\App\Http\Controllers\Api\SupermarketController::class, 'inventory']);
     Route::post('/inventory/adjust', [\App\Http\Controllers\Api\SupermarketController::class, 'adjustStock']);
+    Route::get('/inventory/expiring', [\App\Http\Controllers\Api\SupermarketController::class, 'expiringStock']);
+    Route::get('/stock-transfers', [\App\Http\Controllers\Api\SupermarketController::class, 'transfers']);
+    Route::post('/stock-transfers', [\App\Http\Controllers\Api\SupermarketController::class, 'createTransfer']);
+    Route::post('/stock-transfers/{id}/dispatch', [\App\Http\Controllers\Api\SupermarketController::class, 'dispatchTransfer']);
+    Route::post('/stock-transfers/{id}/receive', [\App\Http\Controllers\Api\SupermarketController::class, 'receiveTransfer']);
+    Route::post('/purchases/{id}/returns', [\App\Http\Controllers\Api\SupermarketController::class, 'returnPurchase']);
     Route::get('/suppliers', [\App\Http\Controllers\Api\SupermarketController::class, 'suppliers']);
     Route::post('/suppliers', [\App\Http\Controllers\Api\SupermarketController::class, 'saveSupplier']);
     Route::put('/suppliers/{id}', [\App\Http\Controllers\Api\SupermarketController::class, 'saveSupplier']);
