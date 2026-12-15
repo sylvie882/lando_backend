@@ -212,7 +212,7 @@ class AuthController extends Controller
         $userData = $user->only(['id', 'name', 'email', 'phone', 'role', 'avatar', 'is_active']);
         
         // Don't add admin-specific data for regular login
-        if ($user->role === 'admin') {
+        if ($user->isAdminPanelUser()) {
             return response()->json([
                 'message' => 'Please use admin login endpoint',
                 'hint' => 'Admins should use /api/admin/login'
