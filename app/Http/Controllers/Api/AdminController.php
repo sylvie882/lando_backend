@@ -204,7 +204,7 @@ class AdminController extends Controller
     public function getUsers(Request $request)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -267,7 +267,7 @@ class AdminController extends Controller
     public function createUser(Request $request)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -333,7 +333,7 @@ class AdminController extends Controller
     public function updateUser(Request $request, $id)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -386,7 +386,7 @@ class AdminController extends Controller
     public function deleteUser(Request $request, $id)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -426,7 +426,7 @@ class AdminController extends Controller
     public function toggleUserStatus(Request $request, $id)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -476,7 +476,7 @@ class AdminController extends Controller
 public function getOrders(Request $request)
 {
     // Check if user is admin
-    if (!$request->user() || $request->user()->role !== 'admin') {
+    if (!$request->user() || !$request->user()->isAdminPanelUser()) {
         return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
     }
 
@@ -544,7 +544,7 @@ public function getOrders(Request $request)
     // public function getOrders(Request $request)
     // {
     //     // Check if user is admin
-    //     if (!$request->user() || $request->user()->role !== 'admin') {
+    //     if (!$request->user() || !$request->user()->isAdminPanelUser()) {
     //         return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
     //     }
 
@@ -605,7 +605,7 @@ public function getOrders(Request $request)
     public function updateOrderStatus(Request $request, $id)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -677,7 +677,7 @@ public function getOrders(Request $request)
 public function getOrderDetails(Request $request, $id)
 {
     // Check if user is admin
-    if (!$request->user() || $request->user()->role !== 'admin') {
+    if (!$request->user() || !$request->user()->isAdminPanelUser()) {
         return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
     }
 
@@ -887,7 +887,7 @@ private function getFullImageUrl($path)
 public function getProducts(Request $request)
 {
     // Check if user is admin
-    if (!$request->user() || $request->user()->role !== 'admin') {
+    if (!$request->user() || !$request->user()->isAdminPanelUser()) {
         return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
     }
 
@@ -937,7 +937,7 @@ public function getProducts(Request $request)
 public function createProduct(Request $request)
 {
     // Check if user is admin
-    if (!$request->user() || $request->user()->role !== 'admin') {
+    if (!$request->user() || !$request->user()->isAdminPanelUser()) {
         return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
     }
 
@@ -1009,7 +1009,7 @@ public function createProduct(Request $request)
 public function updateProduct(Request $request, $id)
 {
     // Check if user is admin
-    if (!$request->user() || $request->user()->role !== 'admin') {
+    if (!$request->user() || !$request->user()->isAdminPanelUser()) {
         return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
     }
 
@@ -1088,7 +1088,7 @@ public function updateProduct(Request $request, $id)
     public function deleteProduct(Request $request, $id)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -1128,7 +1128,7 @@ public function updateProduct(Request $request, $id)
     public function bulkUpdateStock(Request $request)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -1217,7 +1217,7 @@ public function updateProduct(Request $request, $id)
     public function salesReport(Request $request)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -1356,7 +1356,7 @@ public function updateProduct(Request $request, $id)
     public function uploadProductsBulk(Request $request)
 {
     // Check if user is admin
-    if (!$request->user() || $request->user()->role !== 'admin') {
+    if (!$request->user() || !$request->user()->isAdminPanelUser()) {
         return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
     }
 
@@ -1482,7 +1482,7 @@ public function updateProduct(Request $request, $id)
     public function exportProducts(Request $request)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -1759,7 +1759,7 @@ public function getDeliveryStaffDetails($id)
     public function systemInfo(Request $request)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
@@ -1812,7 +1812,7 @@ public function getDeliveryStaffDetails($id)
     public function clearCache(Request $request)
     {
         // Check if user is admin
-        if (!$request->user() || $request->user()->role !== 'admin') {
+        if (!$request->user() || !$request->user()->isAdminPanelUser()) {
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
