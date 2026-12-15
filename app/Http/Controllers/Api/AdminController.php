@@ -247,7 +247,7 @@ class AdminController extends Controller
                     'phone' => $user->phone,
                     'role' => $user->role,
                     'admin_permissions' => $user->admin_permissions,
-                    'admin_store_ids' => $user->admin_store_ids,\n                    'admin_store_ids' => $user->admin_store_ids,
+                    'admin_store_ids' => $user->admin_store_ids
                     'is_active' => $user->is_active,
                     'email_verified_at' => $user->email_verified_at,
                     'last_login_at' => $user->last_login_at,
@@ -315,7 +315,7 @@ class AdminController extends Controller
                 'password' => Hash::make($request->password),
                 'role' => $request->role,
                 'admin_permissions' => $request->input('admin_permissions'),
-                'admin_store_ids' => $request->input('admin_store_ids'),\n                'admin_store_ids' => $request->input('admin_store_ids'),
+                'admin_store_ids' => $request->input('admin_store_ids')
                 'is_active' => $request->boolean('is_active', true),
                 'email_verified_at' => now() // Admin-created users are automatically verified
             ]);
