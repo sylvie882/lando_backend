@@ -1,11 +1,12 @@
 <?php
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
  public function up(): void {
   Schema::create('lando_stores',function(Blueprint $t){$t->id();$t->string('name');$t->string('code')->unique();$t->string('phone')->nullable();$t->string('email')->nullable();$t->text('address')->nullable();$t->string('currency',3)->default('KES');$t->boolean('is_active')->default(true);$t->timestamps();});
-  \Illuminate\\Support\\Facades\\DB::table('lando_stores')->insert(['name'=>'Main Store','code'=>'MAIN','currency'=>'KES','is_active'=>true,'created_at'=>now(),'updated_at'=>now()]);
+  DB::table('lando_stores')->insert(['name'=>'Main Store','code'=>'MAIN','currency'=>'KES','is_active'=>true,'created_at'=>now(),'updated_at'=>now()]);
   Schema::create('lando_store_inventory',function(Blueprint $t){$t->id();$t->foreignId('store_id')->constrained('lando_stores')->cascadeOnDelete();$t->foreignId('product_id')->constrained('products')->cascadeOnDelete();$t->decimal('stock_quantity',14,3)->default(0);$t->decimal('min_stock_quantity',14,3)->default(10);$t->timestamps();$t->unique(['store_id','product_id']);});
   foreach(DB::table('products')->get() as $p){DB::table('lando_store_inventory')->insert(['store_id'=>1,'product_id'=>$p->id,'stock_quantity'=>$p->stock_quantity??0,'min_stock_quantity'=>$p->min_stock_threshold??10,'created_at'=>now(),'updated_at'=>now()]);}
   Schema::create('lando_suppliers',function(Blueprint $t){$t->id();$t->foreignId('store_id')->nullable()->constrained('lando_stores')->nullOnDelete();$t->string('name');$t->string('contact_person')->nullable();$t->string('phone')->nullable();$t->string('email')->nullable();$t->text('address')->nullable();$t->string('kra_pin')->nullable();$t->decimal('opening_balance',14,2)->default(0);$t->boolean('is_active')->default(true);$t->timestamps();});
