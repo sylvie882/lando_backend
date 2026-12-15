@@ -209,11 +209,17 @@ class AdminController extends Controller
         }
 
         $perPage = $request->get('per_page', 15);
+        if (!$request->user()->isAdmin() && $request->user()->role !== 'superadmin') {
+            $queryRoleScope = ['staff', 'delivery_staff'];
+        } else {
+            $queryRoleScope = null;
+        }
         $search = $request->get('search', '');
         $role = $request->get('role', '');
         $status = $request->get('status', '');
 
         $query = User::query();
+        if ($queryRoleScope !== null) $query->whereIn('role', $queryRoleScope);
 
         if ($search) {
             $query->where(function ($q) use ($search) {
@@ -240,6 +246,7 @@ class AdminController extends Controller
                     'email' => $user->email,
                     'phone' => $user->phone,
                     'role' => $user->role,
+                    'admin_permissions' => $user->admin_permissions,
                     'is_active' => $user->is_active,
                     'email_verified_at' => $user->email_verified_at,
                     'last_login_at' => $user->last_login_at,
@@ -271,6 +278,7 @@ class AdminController extends Controller
             return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
         }
 
+        $allowedRoles = $request->user()->role === 'superadmin' ? 'superadmin,admin,staff,customer,vendor,delivery_staff' : 'staff,delivery_staff';
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
@@ -282,7 +290,9 @@ class AdminController extends Controller
                 'confirmed',
                 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/'
             ],
-            'role' => 'required|in:admin,customer,vendor,delivery_staff',
+            'role' => 'required|in:' . $allowedRoles,
+            'admin_permissions' => 'nullable|array',
+            'admin_permissions.*' => 'string',
             'is_active' => 'boolean'
         ], [
             'password.regex' => 'Password must contain at least one uppercase letter, one lowercase letter, one number and one special character.',
@@ -301,6 +311,7 @@ class AdminController extends Controller
                 'phone' => $cleanPhone,
                 'password' => Hash::make($request->password),
                 'role' => $request->role,
+                'admin_permissions' => $request->input('admin_permissions'),
                 'is_active' => $request->boolean('is_active', true),
                 'email_verified_at' => now() // Admin-created users are automatically verified
             ]);
@@ -342,11 +353,17 @@ class AdminController extends Controller
             return response()->json(['message' => 'User not found'], 404);
         }
 
+        if ($user->isAdmin() && $request->user()->role !== 'superadmin') {
+            return response()->json(['message' => 'Only a superadmin can modify admin accounts.'], 403);
+        }
+        $allowedRoles = $request->user()->role === 'superadmin' ? 'superadmin,admin,staff,customer,vendor,delivery_staff' : 'staff,delivery_staff';
         $validator = Validator::make($request->all(), [
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|email|max:255|unique:users,email,' . $id,
             'phone' => 'sometimes|string|max:20|unique:users,phone,' . $id,
-            'role' => 'sometimes|in:admin,customer,vendor,delivery_staff',
+            'role' => 'sometimes|in:' . $allowedRoles,
+            'admin_permissions' => 'sometimes|nullable|array',
+            'admin_permissions.*' => 'string',
             'is_active' => 'sometimes|boolean'
         ]);
 
@@ -355,7 +372,7 @@ class AdminController extends Controller
         }
 
         try {
-            $data = $request->only(['name', 'email', 'role', 'is_active']);
+            $data = $request->only(['name', 'email', 'role', 'is_active', 'admin_permissions']);
             
             if ($request->filled('phone')) {
                 $data['phone'] = preg_replace('/[^0-9]/', '', $request->phone);
@@ -395,6 +412,9 @@ class AdminController extends Controller
             return response()->json(['message' => 'User not found'], 404);
         }
 
+        if ($user->isAdmin() && $request->user()->role !== 'superadmin') {
+            return response()->json(['message' => 'Only a superadmin can delete admin accounts.'], 403);
+        }
         // Prevent self-deletion
         if ($user->id === $request->user()->id) {
             return response()->json(['message' => 'You cannot delete your own account'], 400);
