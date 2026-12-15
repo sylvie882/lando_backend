@@ -9,7 +9,7 @@ class AdminPermissionMiddleware
 {
     private function permissionFor(Request $request): string
     {
-        $path = trim(str_replace('/api/admin', '', $request->path()), '/');
+        $path = trim(preg_replace('#^api/admin/?#', '', $request->path()), '/');
         $segment = explode('/', $path)[0] ?? '';
         return match ($segment) {
             '' , 'dashboard' => 'dashboard.view',
